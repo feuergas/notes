@@ -395,7 +395,7 @@ This fact is in general true for any complete discretely valuated field, however
       H^1(kappa,QQ\/ZZ) = "Hom"(kappa,QQ\/ZZ) tilde.eq "Hom"(hat(ZZ),QQ\/ZZ) tilde.eq QQ\/ZZ.
     $
     The isomorphism $"Gal"(overline(kappa)|kappa) tilde.eq hat(ZZ)$ is obtained by sending $1$ to the Frobenius map $x |-> x^(|kappa|)$.
-    Analagously $"Gal"(overline(kappa)|lambda) tilde.eq hat(ZZ)$ sends $1$ to $x |-> x^(|lambda|)$, hence the restriction map under this isomorphism is
+    Analogously $"Gal"(overline(kappa)|lambda) tilde.eq hat(ZZ)$ sends $1$ to $x |-> x^(|lambda|)$, hence the restriction map under this isomorphism is
     $
       [x |-> x^(|kappa|)] mapsto.long [x |-> x^(|lambda|) = x^(|kappa| [lambda:kappa])],
     $
@@ -822,7 +822,7 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
   dimostrazione
 ]
 
-#theorem[
+#theorem(title: "Local reciprocity isomoprhism")[
   Let $L|K$ be a finite abelian extension. The local reciprocity map $rho_(L|K)$ induces an isomorphism
   $
     overline(rho)_(L|K) : K^times \/ N_(L|K)(L^times) -->^tilde "Gal"(L|K).
@@ -925,7 +925,7 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
   $
     rho_(L|K)(b) = F^(v(b)).
   $
-]
+] <prop:unramified-reciprocity-explicit-formula>
 
 #proof[
   dimostrazione

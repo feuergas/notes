@@ -164,7 +164,7 @@ In general if $L|K$ is a finite Galois extension with group $G$, the norm is def
   $
     product_p (a,b)_p = 1.
   $
-]
+] <thm:classical-reciprocity-law>
 
 #proof[
   Hilbert's symbol is trivial for all but finitely many $p$, hence the product is well defined. Using multiplicativity in both entries we reduce to the case where both $a$ and $b$ are either $-1$ or prime.
