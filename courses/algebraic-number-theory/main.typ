@@ -12,7 +12,7 @@
   year: "2026/2027",
 )
 
-= Reciprocity laws
+= Introduction
 
 #include "chapters/introduction.typ"
 
@@ -24,6 +24,9 @@
 
 #include "chapters/local-cft.typ"
 
+= Global class field theory
+
+#include "chapters/global-cft.typ"
 
 
 #metadata(none) <missing-ref>

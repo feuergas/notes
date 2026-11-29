@@ -13,10 +13,10 @@ The main goal of this course is to generalize the Legendre symbol and its recipr
 ]
 
 #new-theorem(kind: "properties", numbering: false)[
-  - _(Euler)_ The Legendre symbol is multiplicative in $a$ and for $p > 2$ it holds $
+  - (_Euler_) The Legendre symbol is multiplicative in $a$ and for $p > 2$ it holds $
     (a / p) = a^((p-1)/2) mod p.
   $
-  - _(Gauss)_ It satisfies the following reciprocity law: if $a != b$ are odd primes then $
+  - (_Gauss_) It satisfies the following reciprocity law: if $a != b$ are odd primes then $
     (a / b) (b / a) = (-1)^((a-1)/2 (b-1)/2).
   $
   - In particular we have $

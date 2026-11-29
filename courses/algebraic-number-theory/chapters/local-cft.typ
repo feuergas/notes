@@ -84,7 +84,7 @@ for every $a in K^times$.
 
 #new-theorem(kind: "fact", numbering: false)[
   If $(K,v)$ is a complete discretely valuated field and $L|K$ is a finite separable extension, the valuation can be extended uniquely to $L$ via $
-    w = 1 / ([L:K]) v compose N_(L|K): L^times -> 1 / ([L:K]) ZZ ->^tilde ZZ.
+    w = 1 / ([L:K]) v compose N_(L|K): L^times -> 1 / ([L:K]) ZZ arrow.r.tilde ZZ.
   $
   The discretely valuated field $(L,w)$ is complete itself and its valuation ring $cal(O)_L$ is the integral closure of $cal(O)_K$ inside $L$.
 ]
@@ -225,7 +225,7 @@ In particular from #ref(<lemma:cohomology-inverse-limit>) we deduce $H^i (k,k_s)
 ]
 
 #proposition[
-  Let $L|K$ be a finite unramified Galois extension with Galois group $G$. Let $kappa$ and $lambda$ denote the residue fields of $K$ and $L$, respectively. The reduction map $cal(U)_L -> lambda^times$ induces an isomorphism $H^2(G,cal(U)_L) ->^tilde H^2(G,lambda^times)$.
+  Let $L|K$ be a finite unramified Galois extension with Galois group $G$. Let $kappa$ and $lambda$ denote the residue fields of $K$ and $L$, respectively. The reduction map $cal(U)_L -> lambda^times$ induces an isomorphism $H^2(G,cal(U)_L) arrow.r.tilde H^2(G,lambda^times)$.
 ] <prop:unit-reduction-isomorphism>
 
 #proof[
@@ -477,7 +477,7 @@ This fact is in general true for any complete discretely valuated field, however
 ]
 
 #theorem(title: "Hasse")[
-  Let $K$ be a complete discretely valuated field with finite residue field $kappa$. There is a canonical isomorphism $"inv" : "Br"(K) ->^tilde QQ\/ZZ$ called the #term[hasse invariant].
+  Let $K$ be a complete discretely valuated field with finite residue field $kappa$. There is a canonical isomorphism $"inv" : "Br"(K) arrow.r.tilde QQ\/ZZ$ called the #term[hasse invariant].
   Moreover, if $L|K$ is a finite separable extension the following diagrams commute:
   // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJcIkJyXCIoSykiXSxbMSwwLCJRUVxcL1paIl0sWzAsMSwiXCJCclwiKEwpIl0sWzEsMSwiUVFcXC9aWiJdLFszLDAsIlwiQnJcIihMKSJdLFs0LDAsIlFRXFwvWloiXSxbMywxLCJcIkJyXCIoSykiXSxbNCwxLCJRUVxcL1paIl0sWzAsMSwiXCJpbnZcIiJdLFsyLDMsIlwiaW52XCIiXSxbMCwyLCJcIlJlc1wiIiwyXSxbMSwzLCJbTDpLXSJdLFs0LDUsIlwiaW52XCIiXSxbNiw3LCJcImludlwiIl0sWzQsNiwiXCJDb3JcIiIsMl0sWzUsNywiXCJpZFwiIl1d
   #align(center, diagram({
@@ -542,7 +542,7 @@ This fact is in general true for any complete discretely valuated field, however
 ]
 
 #remark[
-  From Kummer theory there is an isomorphism $delta : K^times \/ K^(times n) ->^tilde H^1(K,mu_n)$. Moreover, from #ref(<cor:brauer-roots-of-unity>) the Hasse invariant is the isomorphism $H^2(K,mu_n times.o ZZ\/n) = H^2(K,mu_n) ->^tilde ZZ\/n$. In this sense the generalised Hilbert symbol can be interpreted as a map
+  From Kummer theory there is an isomorphism $delta : K^times \/ K^(times n) arrow.r.tilde H^1(K,mu_n)$. Moreover, from #ref(<cor:brauer-roots-of-unity>) the Hasse invariant is the isomorphism $H^2(K,mu_n times.o ZZ\/n) = H^2(K,mu_n) arrow.r.tilde ZZ\/n$. In this sense the generalised Hilbert symbol can be interpreted as a map
   $
     H^1(K,ZZ\/n) & times & K^times\/K^(times n) & --> ZZ\/n, \
     chi &, & b & mapsto.long (chi,b)_K = "inv"(chi smile delta(b)),
@@ -580,7 +580,7 @@ $
 that is exactly the definition of the classical Hilbert symbol when $K = QQ_p$.
 
 #proof[
-  Let $G := "Gal"(L|K)$, the character $chi$ induces an isomorphism $tilde(chi) : G ->^tilde ZZ\/n ZZ$.
+  Let $G := "Gal"(L|K)$, the character $chi$ induces an isomorphism $tilde(chi) : G arrow.r.tilde ZZ\/n ZZ$.
   Let $d$ be the connecting map extracted from the Galois cohomology of the short exact sequence $0 -> ZZ ->^n ZZ -> ZZ\/n ZZ -> 0$; let $delta : K^times -> H^1(K,mu_n)$ be the map from Kummer theory. The following diagram commutes:
 // https://q.uiver.app/#r=typst&q=WzAsOCxbMSwwLCJIXjEoSyxtdV9uKSJdLFsyLDAsIkheMihLLG11X24pIl0sWzAsMCwiSF4xKEssWlpcXC9uIFpaKSJdLFszLDAsIm5cIkJyXCIoSykiXSxbMSwxLCJIXjAoSyxLX3NedGltZXMpIl0sWzIsMSwiSF4yKEssS19zXnRpbWVzKSJdLFswLDEsIkheMihLLFpaKSJdLFszLDEsIlwiQnJcIihLKSJdLFswLDEsInNtaWxlIl0sWzIsMCwidGltZXMiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMSwzLCJ0aWxkZS5lcSIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDUsInNtaWxlIl0sWzYsNCwidGltZXMiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNSw3LCJ0aWxkZS5lcSIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDYsImQiXSxbNCwwLCJkZWx0YSIsMl0sWzEsNSwiIiwxLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbMyw3LCIiLDEseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dXQ==
 #align(center, diagram({
@@ -740,10 +740,10 @@ that is exactly the definition of the classical Hilbert symbol when $K = QQ_p$.
   $
     lr(|G_K^"ab" \/ n|) < infinity.
   $
-] <prop:absolute-galois-abelian-torsion-finite>
+] <prop:galois-abelian-torsion-finite>
 
 #remark[
-  Until this proposition, everything we've seen holds for any complete discretely valuated field with finite residue. #ref(<prop:absolute-galois-abelian-torsion-finite>) requires the stronger $K|QQ_p$ hypothesis, indeed it does not hold for $K = FF_q ((t))$ in general (but it does hold when $n$ and $q$ are coprime).
+  Until this proposition, everything we've seen holds for any complete discretely valuated field with finite residue. #ref(<prop:galois-abelian-torsion-finite>) requires the stronger $K|QQ_p$ hypothesis, indeed it does not hold for $K = FF_q ((t))$ in general (but it does hold when $n$ and $q$ are coprime).
 ]
 
 #proof[
@@ -766,12 +766,255 @@ that is exactly the definition of the classical Hilbert symbol when $K = QQ_p$.
   $
     G_K^"ab" = lim_<-- G_K^"ab" \/n.
   $
-]
+] <cor:abelian-galois-profinite>
 
 #proof[
   If $U subset G_K^"ab"$ is an open subset with finite index $n$ it contains $n dot G_K^"ab"$. The latter is compact, as it is the image under the continuous map $dot n$ of the compact $G_K^"ab"$. Compact sets in Hausdorff spaces are closed and profinite groups are by definition Hausdorff.
   Therefore $n dot G_K^"ab"$ is closed and has finite index, hence it is open. This shows the subgroups $n dot G_K^"ab"$ are cofinal among the open subgroups.
 ]
 
-== Local reciprocity
+== Reciprocity maps
 
+#definition(title: "Local reciprocity map")[
+  Let $(n,"char"(K))=1$. The #term[reciprocity map] associated to $n$ is the map $rho_K : K^times -> G_K^"ab"\/n$ obtained by composing
+  $
+    K^times --> K^times\/K^(times n) & --> "Hom"(H^1(K,ZZ\/n),ZZ\/n) -->^tilde G_K^"ab"\/n, \
+    b & mapsto.long [chi |-> (chi,b)_K],
+  $
+  where $(chi,b)_K$ is the Hilbert symbol.
+
+  Moreover, if $L|K$ is a finite abelian extension we denote by $rho_(L|K)$ the map induced on the quotient
+  $
+    rho_(L|K) : K^times -->^(rho_K) G_K^"ab"\/n --> "Gal"(L|K).
+  $
+]
+
+The reciprocity map is obtained by currying the Hilbert symbol. It is well defined: the isomorphism
+$
+  "Hom"(H^1(K,ZZ\/n),ZZ\/n) tilde.eq "Hom"("Hom"(G_K^"ab"\/n,ZZ\/n),ZZ\/n) tilde.eq G_K^"ab"\/n
+$
+is guaranteed by the canonical isomorphism between a finite group (see #ref(<prop:galois-abelian-torsion-finite>)) and its bi-dual.
+
+#remark[
+  From the profinite structure of $G_K^"ab"$ (see #ref(<cor:abelian-galois-profinite>)) we can define a #term[reciprocity map]
+  $
+    rho_K : K^times --> G_K^"ab".
+  $
+]
+
+#lemma[
+  Let $L|K$ be a finite extension. There is a commutative diagram
+// https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJMXnRpbWVzIl0sWzEsMCwiR19MXlwiYWJcIiJdLFswLDEsIktedGltZXMiXSxbMSwxLCJHX0teXCJhYlwiIl0sWzAsMSwicmhvX0siXSxbMiwzLCJyaG9fTCJdLFswLDIsIk5fKEx8SykiLDJdLFsxLDNdXQ==
+#align(center, diagram({
+	node((-1, -1), [$L^times$])
+	node((0, -1), [$G_L^"ab"$])
+	node((-1, 0), [$K^times$])
+	node((0, 0), [$G_K^"ab"$])
+	edge((-1, -1), (0, -1), [$rho_K$], label-side: left, "->")
+	edge((-1, 0), (0, 0), [$rho_L$], label-side: left, "->")
+	edge((-1, -1), (-1, 0), [$N_(L|K)$], label-side: right, "->")
+	edge((0, -1), (0, 0), "->")
+}))
+  where the map between Galois groups is given by the dual of the restriction map.
+] <lemma:norm-restriction-dual>
+
+#proof[
+  dimostrazione
+]
+
+#theorem[
+  Let $L|K$ be a finite abelian extension. The local reciprocity map $rho_(L|K)$ induces an isomorphism
+  $
+    overline(rho)_(L|K) : K^times \/ N_(L|K)(L^times) -->^tilde "Gal"(L|K).
+  $
+] <thm:local-reciprocity-isomorphism>
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  The local reciprocity map $rho_K : K^times -> G_K^"ab"\/n$ induces surjective maps
+  $
+    rho_(K,n) : K^times \/ K^(times n) --> G_K^"ab"\/n.
+  $
+]
+
+#proof[
+  By #ref(<prop:galois-abelian-torsion-finite>) the quotient $G_K^"ab"\/n$ is finite, therefore there is an abelian finite extension $L|K$ such that $G_K^"ab"\/n tilde.eq "Gal"(L|K)$. From #ref(<thm:local-reciprocity-isomorphism>) the reciprocity map $rho_(L|K)$ is surjective. In particular the map induced on the quotient $rho_(K,n)$ is also surjective.
+]
+
+#remark[
+  More is true: the maps $rho_(K,n)$ are isomorphisms.
+]
+
+#corollary[
+  Let $L_1,L_2|K$ be two finite abelian extensions. We have
+  $
+    L_1 subset.eq L_2 <==> N_(L_1|K)(L_1^times) supset.eq N_(L_2|K)(L_2^times).
+  $
+  In particular finite abelian extensions are characterized by the images of their norms in $K^times$.
+]
+
+#proof[
+  dimostrazione
+]
+
+We shall see the converse is also true: every finite index subgroup of $K^times$ is obtained by a finite abelian extension.
+
+#lemma[
+  Let $n > 0$. The following are equivalent:
+  1. (_Local Tate Duality_) The cup-product pairing
+    $
+      H^1(K,ZZ\/n) times H^1(K,mu_n) --> H^2(K,mu_n) tilde.eq ZZ\/n
+    $
+    is a perfect pairing of finite groups;
+  2. The map $rho_(K,n) : K^times \/ K^(times n) -> G_K^"ab"\/n$ is an isomorphism;
+  3. Every subgroup $K^(times n) subset.eq H subset.eq K^times$ is of the form $H = N_(L|K)(L^times)$ for some finite abelian extension $L|K$;
+  4. The subgroup $K^(times n)$ is of the form $N_(L|K)(L^times)$ for some finite abelian extension $L|K$.
+] <lemma:galois-torsion-isomorphism>
+
+#proof[
+  dimostrazione
+]
+
+#lemma[
+  Let $L|K$ be a finite extension and let $sigma in G_K$. The field $sigma(L)$ is another finite extension of $K$ and there is a commutative diagram
+// https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJMXnRpbWVzIl0sWzEsMCwiR19MXlwiYWJcIiJdLFswLDEsInNpZ21hKEwpXnRpbWVzIl0sWzEsMSwiR19LXlwiYWJcIiJdLFswLDEsInJob19MIl0sWzIsMywicmhvXyhzaWdtYShMKSkiXSxbMCwyLCJzaWdtYSIsMl0sWzEsMywidGF1IHwtPiBzaWdtYSB0YXUgc2lnbWFeKC0xKSJdXQ==
+#align(center, diagram({
+	node((-1, -1), [$L^times$])
+	node((0, -1), [$G_L^"ab"$])
+	node((-1, 0), [$sigma(L)^times$])
+	node((0, 0), [$G_K^"ab"$])
+	edge((-1, -1), (0, -1), [$rho_L$], label-side: left, "->")
+	edge((-1, 0), (0, 0), [$rho_(sigma(L))$], label-side: left, "->")
+	edge((-1, -1), (-1, 0), [$sigma$], label-side: right, "->")
+	edge((0, -1), (0, 0), [$tau |-> sigma tau sigma^(-1)$], label-side: left, "->")
+}))
+]
+
+#theorem[
+  For every $n > 0$ any equivalent condition of #ref(<lemma:galois-torsion-isomorphism>) is true.
+]
+
+#proof[
+  dimostrazione
+]
+
+#corollary(title: "Existence theorem")[
+  Let $H subset.eq K^times$ be a finite index subgroup. There is a finite abelian extension $L|K$ such that $H = N_(L|K)(L^times)$.
+
+  There is an order reversing correspondence
+  $
+    {"finite abelian extensions of" K} & <-->^(1:1) {"finite index subgroups of" K^times}, \
+    L & mapsto.long N_(L|K)(L^times).
+  $
+] <thm:existence-theorem>
+
+#remark[
+  1. Every finite index subgroup of $K^times$ is open.
+  2. (_General Tate Duality_) If $A$ is a finite $G_K$-module there is a perfect pairing of finite groups
+    $
+      H^i (K,A) times H^(2-i) (K,"Hom"(A,overline(K)^times)) --> QQ\/ZZ.
+    $
+    When $A = ZZ\/n$ and $i=1$ we recover 1. from #ref(<lemma:galois-torsion-isomorphism>). When $A = ZZ\/n$ and $i=0$ we recover the isomoprhism $H^2(K,mu_n) arrow.r.tilde ZZ\/n$.
+]
+
+#proposition[
+  Let $L|K$ be a finite unramified extension, denote by $F in "Gal"(L|K)$ the lift of the Frobenius map. For every $b in K^times$ we have
+  $
+    rho_(L|K)(b) = F^(v(b)).
+  $
+]
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  Let $L|K$ be an unramified extension. For every $u in K^times$ the following are equivalent:
+  1. The element $u$ is a unit (i.e. $v(u) = 0$);
+  2. The element $u$ is a norm (i.e. $u in N_(L|K)(L^times)$);
+  3. The element $u in ker rho_(L|K)$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  There is a commutative diagram with exact rows
+// https://q.uiver.app/#r=typst&q=WzAsMTAsWzAsMCwiMSJdLFsxLDAsImNhbChVKV9LIl0sWzIsMCwiS150aW1lcyJdLFszLDAsIlpaIl0sWzQsMCwiMCJdLFswLDEsIjAiXSxbMSwxLCJcIkdhbFwiKEteXCJhYlwifEteXCJuclwiKSJdLFsyLDEsIkdfS15cImFiXCIiXSxbMywxLCJcIkdhbFwiKEteXCJuclwifEspIl0sWzQsMSwiMCJdLFswLDFdLFsxLDJdLFsyLDMsInYiXSxbMyw0XSxbNSw2XSxbNiw3XSxbNyw4XSxbOCw5XSxbMSw2LCJ0aWxkZS5lcSJdLFsyLDcsInJob19LIl0sWzMsOCwiMSB8LT4gRiJdXQ==
+#align(center, diagram({
+	node((-2, -1), [$1$])
+	node((-1, -1), [$cal(U)_K$])
+	node((0, -1), [$K^times$])
+	node((1, -1), [$ZZ$])
+	node((2, -1), [$0$])
+	node((-2, 0), [$0$])
+	node((-1, 0), [$"Gal"(K^"ab"|K^"nr")$])
+	node((0, 0), [$G_K^"ab"$])
+	node((1, 0), [$"Gal"(K^"nr"|K)$])
+	node((2, 0), [$0$])
+	edge((-2, -1), (-1, -1), "->")
+	edge((-1, -1), (0, -1), "->")
+	edge((0, -1), (1, -1), [$v$], label-side: left, "->")
+	edge((1, -1), (2, -1), "->")
+	edge((-2, 0), (-1, 0), "->")
+	edge((-1, 0), (0, 0), "->")
+	edge((0, 0), (1, 0), "->")
+	edge((1, 0), (2, 0), "->")
+	edge((-1, -1), (-1, 0), [$tilde.eq$], label-side: left, "->")
+	edge((0, -1), (0, 0), [$rho_K$], label-side: left, "->")
+	edge((1, -1), (1, 0), [$1 |-> F$], label-side: left, "->")
+}))
+  Moreover, the two exact sequences are split, yielding
+  $
+    rho_K : K^times tilde.eq cal(U)_K times ZZ -> "Gal"(K^"ab"|K^"nr") times hat(ZZ) tilde.eq G_K^"ab".
+  $
+  The map is an isomorphism on the first factor and the inclusion $ZZ arrow.hook hat(ZZ)$ on the second factor.
+]
+
+#proof[
+  dimostrazione
+]
+
+#proposition[
+  Let $psi_K : K^times -> G_K^"ab"$ be a homomorphism. For every finite quotient $"Gal"(L|K)$ of $G_K^"ab"$ let $psi_(L|K)$ be the composition $K^times -> G_K^"ab" ->> "Gal"(L|K)$. Suppose:
+  1. For every finite abelian extension $L|K$ we have $ker psi_(L|K) supset.eq N_(L|K)(L^times)$;
+  2. For every finite unramified extension $L|K$ and for every $b in K^times$ we have $psi_(L|K)(b) = F^(v(b))$.
+  Then $psi_K = rho_K$ is the reciprocity map.
+]
+
+#proof[
+  dimostrazione
+]
+
+#lemma[
+  Let $n > 0$ and consider the extension $QQ_p (mu_n)|QQ_p$.
+  1. If $(n,p)=1$ then $QQ_p (mu_n)|QQ_p$ is an unramified extension with Galois group $(ZZ\/n ZZ)^times$;
+  2. If $n = p^r$ then $QQ_p (mu_(p^r))|QQ_p$ is a totally ramified extensionwith Galois group $(ZZ\/p^r ZZ)^times$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  The maximal unramified extension $QQ_p^"nr"$ is obtained by adjoining to $QQ_p$ all roots of unity of order prime to $p$. It is linearly disjoint from $QQ_p (mu_(p^infinity))$, therefore we have
+  $
+    "Gal"(QQ_p (mu_infinity)|QQ_p) tilde.eq "Gal"(QQ_p^"nr"|QQ_p) times "Gal"(QQ_p (mu_(p^infinity))|QQ_p) tilde.eq hat(ZZ) times ZZ_p^times.
+  $
+]
+
+#proposition(title: "Local Kronecker-Weber theorem")[
+  $
+    QQ_p^"ab" = QQ_p (mu_infinity).
+  $
+]
+
+As an application of the local Kronecker–Weber theorem, we will establish the global Kronecker–Weber theorem at the beginning of the next chapter.
+
+#proof[
+  dimostrazione
+]
