@@ -50,7 +50,7 @@ for every $a in K^times$.
     $
     - The multiplicative group $FF_(q^r)^times$ is cyclic.
     Let $omega$ be a generator of $FF_(q^r)^times$, its norm $N(omega)$ by the above calculation has order $q-1$ and therefore generates $FF_q$. This shows $N$ is surjective and from #ref(<lemma:brauer>) we deduce $"Br"(FF_(q^r)|FF_q) = 0$.
-]
+] <example:trivial-finite-field-cohomology>
 
 == Structure of the multiplicative groups
 
@@ -819,7 +819,57 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
 ] <lemma:norm-restriction-dual>
 
 #proof[
-  dimostrazione
+  The following diagram commutes:
+// https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJMXnRpbWVzIl0sWzEsMCwiSF4xKEwsbXVfbikiXSxbMiwwLCJcIkhvbVwiKEheMShMLFpaXFwvbiksWlpcXC9uKSJdLFszLDAsIkdfTF5cImFiXCJcXC9uIl0sWzAsMSwiS150aW1lcyJdLFsxLDEsIkheMShLLG11X24pIl0sWzIsMSwiXCJIb21cIihIXjEoSyxaWlxcL24pLFpaXFwvbikiXSxbMywxLCJHX0teXCJhYlwiXFwvbiJdLFswLDFdLFsxLDJdLFsyLDMsInRpbGRlLmVxIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoibm9uZSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQsNV0sWzUsNl0sWzYsNywidGlsZGUuZXEiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMCw0LCJOXyhMfEspIl0sWzEsNSwiXCJDb3JcIiJdLFsyLDYsInBoaSB8LT4gcGhpIGNvbXBvc2UgXCJSZXNcIiJdLFswLDIsInJob19MIiwwLHsiY3VydmUiOi0xfV0sWzQsNiwicmhvX0siLDIseyJjdXJ2ZSI6MX1dXQ==
+#align(center, diagram({
+	node((-2, -1), [$L^times$])
+	node((-1, -1), [$H^1(L,mu_n)$])
+	node((0, -1), [$"Hom"(H^1(L,ZZ\/n),ZZ\/n)$])
+	node((1, -1), [$G_L^"ab"\/n$])
+	node((-2, 0), [$K^times$])
+	node((-1, 0), [$H^1(K,mu_n)$])
+	node((0, 0), [$"Hom"(H^1(K,ZZ\/n),ZZ\/n)$])
+	node((1, 0), [$G_K^"ab"\/n$])
+	edge((-2, -1), (-1, -1), "->")
+	edge((-1, -1), (0, -1), "->")
+	edge((0, -1), (1, -1), [$tilde.eq$], label-side: center, " ")
+	edge((-2, 0), (-1, 0), "->")
+	edge((-1, 0), (0, 0), "->")
+	edge((0, 0), (1, 0), [$tilde.eq$], label-side: center, " ")
+	edge((-2, -1), (-2, 0), [$N_(L|K)$], label-side: left, "->")
+	edge((-1, -1), (-1, 0), [$"Cor"$], label-side: left, "->")
+	edge((0, -1), (0, 0), [$phi |-> phi compose "Res"$], label-side: left, "->")
+	edge((-2, -1), (0, -1), [$rho_L$], label-side: left, "->", bend: 18deg)
+	edge((-2, 0), (0, 0), [$rho_K$], label-side: right, "->", bend: -18deg)
+}))
+  - #boxed[left square] The norm map can be interpreted as $"Cor" : H^0(L,overline(K)^times) -> H^0(K,overline(K)^times)$. Commutativity follows from the compatibility of co-restriction with long exact sequences.
+  - #boxed[right square] It follows from currying the following commutative diagram:
+// https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJIXjEoTCxaWlxcL24pIl0sWzEsMCwiSF4xKEwsbXVfbikiXSxbMiwwLCJIXjIoTCxtdV9uKSJdLFszLDAsIlpaXFwvbiJdLFswLDEsIkheMShLLFpaXFwvbikiXSxbMSwxLCJIXjEoSyxtdV9uKSJdLFsyLDEsIkheMihLLG11X24pIl0sWzMsMSwiWlpcXC9uIl0sWzAsMSwidGltZXMiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJub25lIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMSwyLCJzbWlsZSJdLFsyLDMsIlwiaW52XCIiXSxbNCw1LCJ0aW1lcyIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6Im5vbmUifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs1LDYsInNtaWxlIl0sWzYsNywiXCJpbnZcIiJdLFs0LDAsIlwiUmVzXCIiLDJdLFsxLDUsIlwiQ29yXCIiXSxbMiw2LCJcIkNvclwiIl0sWzMsNywiXCJpZFwiIl1d
+    #align(center, diagram({
+	node((-2, -1), [$H^1(L,ZZ\/n)$])
+	node((-1, -1), [$H^1(L,mu_n)$])
+	node((0, -1), [$H^2(L,mu_n)$])
+	node((1, -1), [$ZZ\/n$])
+	node((-2, 0), [$H^1(K,ZZ\/n)$])
+	node((-1, 0), [$H^1(K,mu_n)$])
+	node((0, 0), [$H^2(K,mu_n)$])
+	node((1, 0), [$ZZ\/n$])
+	edge((-2, -1), (-1, -1), [$times$], label-side: center, " ")
+	edge((-1, -1), (0, -1), [$smile$], label-side: left, "->")
+	edge((0, -1), (1, -1), [$"inv"$], label-side: left, "->")
+	edge((-2, 0), (-1, 0), [$times$], label-side: center, " ")
+	edge((-1, 0), (0, 0), [$smile$], label-side: left, "->")
+	edge((0, 0), (1, 0), [$"inv"$], label-side: left, "->")
+	edge((-2, 0), (-2, -1), [$"Res"$], label-side: right, "->")
+	edge((-1, -1), (-1, 0), [$"Cor"$], label-side: left, "->")
+	edge((0, -1), (0, 0), [$"Cor"$], label-side: left, "->")
+	edge((1, -1), (1, 0), [$"id"$], label-side: left, "->")
+}))
+    Indeed, if $alpha in H^1(K,ZZ\/n)$ and $beta in H^1(L,mu_n)$ we have $"Cor"(beta smile "Res"(alpha)) = "Cor"(beta) smile alpha$.
+]
+
+#remark[
+  The argument $"Cor"(beta smile "Res"(alpha)) = "Cor"(beta) smile alpha$ is a particular instance of the _projection formula_. Indeed, restriction and corestriction play the roles of pull-back and push-forward, respectively, and the formula expresses their compatibility with the cup product.
 ]
 
 #theorem(title: "Local reciprocity isomoprhism")[
@@ -830,7 +880,51 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
 ] <thm:local-reciprocity-isomorphism>
 
 #proof[
-  dimostrazione
+  We first prove the case where $L|K$ is cyclic and then reduce the general case to it.
+  - #boxed[$"Gal"(L|K) tilde.eq ZZ\/n$] From #ref(<lemma:brauer>) we know
+    $
+      K^times \/ N_(L|K)(L^times) tilde.eq "Br"(L|K) tilde.eq ZZ\/n,
+    $
+    therefore $overline(rho)_(L|K)$ is a map between finite groups of the same order.
+    It is enough to prove injectivity. Let $tilde(chi)$ be a generator of $"Hom"("Gal"(L|K),ZZ\/n) tilde.eq ZZ\/n$, it is an isomorphism. It lifts to a character $chi : G_K -> ZZ\/n$ and by construction
+    $
+      tilde(chi)(rho_(L|K)(b)) = (chi,b)_K,
+    $
+    for every $b in K^times$. Since $tilde(chi)$ generates $"Hom"("Gal"(L|K),ZZ\/n)$ we have
+    $
+      rho_(L|K)(b) = 0 <==> (chi,b)_K = 0 <==> b in N_(L|K)(L^times).
+    $
+  - #boxed[$"Gal"(L|K)$ abelian] There is a chain of extensions
+    $
+      K = L_0 subset L_1 subset dots subset L_r = L,
+    $
+    with $L_i|L_(i-1)$ cyclic for every $i>0$. We prove the theorem for every extension $L|L_i$ by descending induction on $i$. The case $i=r$ is trivial and when we reach $i = 0$ we conclude.
+    There is a commutative diagram
+// https://q.uiver.app/#r=typst&q=WzAsMTAsWzAsMCwiMSJdLFsxLDAsIkxfaV50aW1lcyBcXC8gTl8oTHxMX2kpKExedGltZXMpIl0sWzIsMCwiTF8oaS0xKV50aW1lcyBcXC8gTl8oTHxMXyhpLTEpKShMXnRpbWVzKSJdLFszLDAsIkxfKGktMSledGltZXMgXFwvIE5fKExfaXxMXyhpLTEpKShMX2ledGltZXMpIl0sWzQsMCwiMSJdLFswLDEsIjEiXSxbMSwxLCJcIkdhbFwiKEx8TF9pKSJdLFsyLDEsIlwiR2FsXCIoTHxMXyhpLTEpKSJdLFszLDEsIlwiR2FsXCIoTF9pfExfKGktMSkpIl0sWzQsMSwiMSJdLFsxLDIsIk5fKExfaXxMXyhpLTEpKSIsMl0sWzIsM10sWzMsNF0sWzAsMV0sWzUsNl0sWzYsN10sWzcsOF0sWzgsOV0sWzEsNiwib3ZlcmxpbmUocmhvKV8oTHxMX2kpIiwyXSxbMiw3LCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XSxbMyw4LCJvdmVybGluZShyaG8pXyhMX2l8TF8oaS0xKSkiXV0=
+    #align(center, diagram({
+	node((-3, -1), [$1$])
+	node((-2, -1), [$L_i^times \/ N_(L|L_i)(L^times)$])
+	node((-1, -1), [$L_(i-1)^times \/ N_(L|L_(i-1))(L^times)$])
+	node((0, -1), [$L_(i-1)^times \/ N_(L_i|L_(i-1))(L_i^times)$])
+	node((1, -1), [$1$])
+	node((-3, 0), [$1$])
+	node((-2, 0), [$"Gal"(L|L_i)$])
+	node((-1, 0), [$"Gal"(L|L_(i-1))$])
+	node((0, 0), [$"Gal"(L_i|L_(i-1))$])
+	node((1, 0), [$1$])
+	edge((-2, -1), (-1, -1), [$N_(L_i|L_(i-1))$], label-side: right, "->")
+	edge((-1, -1), (0, -1), "->")
+	edge((0, -1), (1, -1), "->")
+	edge((-3, -1), (-2, -1), "->")
+	edge((-3, 0), (-2, 0), "->")
+	edge((-2, 0), (-1, 0), "->")
+	edge((-1, 0), (0, 0), "->")
+	edge((0, 0), (1, 0), "->")
+	edge((-2, -1), (-2, 0), [$overline(rho)_(L|L_i)$], label-side: right, "->")
+	edge((-1, -1), (-1, 0), "-->")
+	edge((0, -1), (0, 0), [$overline(rho)_(L_i|L_(i-1))$], label-side: left, "->")
+}))
+    From #ref(<lemma:norm-restriction-dual>) the central map exists and the diagram in fact commutes. The vertical maps $overline(rho)_(L|L_i)$ and $overline(rho)_(L_i|L_(i-1))$ are isomorphisms, respectively by induction and by the cyclic case. From the snake lemma we conclude the central map is also an isomorphism.
 ]
 
 #corollary[
@@ -845,7 +939,7 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
 ]
 
 #remark[
-  More is true: the maps $rho_(K,n)$ are isomorphisms.
+  More is true: we shall see the maps $rho_(K,n)$ are isomorphisms.
 ]
 
 #corollary[
@@ -857,7 +951,22 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
 ] <cor:extension-norm-uniqueness>
 
 #proof[
-  dimostrazione
+  - #boxed[$==>$] If $L_2|L_1$ then for every $a in L_2^times$ we have $N_(L_2|K)(a) = N_(L_1|K) compose N_(L_2|L_1)(a)$.
+  - #boxed[$<==$] Notice that
+    $
+      N_(L_1|K)(L_1^times) inter N_(L_2|K)(L_2^times) = N_(L_1 L_2|K)((L_1 L_2)^times).
+    $
+    Indeed, there is an immersion $"Gal"(L_1 L_2|K) arrow.hook "Gal"(L_1|K) times "Gal"(L_2|K)$, therefore the extension $L_1 L_2|K$ is abelian. From the previous point this shows "$supset.eq$" (notice this works for every field!).
+
+    Conversely, let $a in N_(L_1|K)(L_1^times) inter N_(L_2|K)(L_2^times)$. From #ref(<thm:local-reciprocity-isomorphism>) this shows $rho_(L_1|K)(a) = 0$ and $rho_(L_2|K)(a) = 0$. From the above immersion of Galois groups we deduce $rho_(L_1 L_2|K)(a) = 0$, and by applying the theorem once more we get $a in N_(L_1 L_2|K)((L_1 L_2)^times)$.
+
+    We obtain
+    $
+      N_(L_1|K)(L_1^times) supset.eq N_(L_2|K)(L_2^times)
+      & <==> N_(L_1|K)(L_1^times) inter N_(L_2|K)(L_2^times) = N_(L_2|K)(L_2^times) \
+      & <==> N_(L_1 L_2|K)((L_1 L_2)^times) = N_(L_2|K)(L_2^times).
+    $
+    By the theorem we get $"Gal"(L_1 L_2|K) tilde.eq "Gal"(L_2|K)$. Since $L_1 L_2|K$ is a finite extension, this forces $L_1 L_2 = L_2$, that is $L_1 subset.eq L_2$.
 ]
 
 We shall see the converse is also true: every finite index subgroup of $K^times$ is obtained by a finite abelian extension.
@@ -875,7 +984,14 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
 ] <lemma:galois-torsion-isomorphism>
 
 #proof[
-  dimostrazione
+  - #boxed[$1. <==> 2.$] It follows from the construction of $rho_K$: we have
+    $
+      rho_(K,n) : K^times \/ K^(times n) -->^tilde H^1(K,mu_n) --> "Hom"(H^1(K,ZZ\/n),ZZ\/n) tilde.eq G_K^"ab"\/n.
+    $
+    This is an isomorphism if and only if the central map is an isomorphism, that is the pairing is perfect.
+  - #boxed[$2. ==> 3.$] If $K^(times n) subset.eq H subset.eq K^times$ the isomorphism $rho_(K,n)$ passes to the quotient $K^times\/H arrow.tilde "Gal"(L|K)$ for some finite abelian extension $L|K$. From #ref(<thm:local-reciprocity-isomorphism>) we get $H = N_(L|K)(L^times)$.
+  - #boxed[$3. ==> 4.$] #exercise
+  - #boxed[$4. ==> 2.$] By #ref(<thm:local-reciprocity-isomorphism>) the composition $K^times \/ K^(times n) ->> G_K^"ab"\/n ->> "Gal"(L|K)$ is an isomorphism.
 ]
 
 #lemma[
@@ -928,7 +1044,11 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
 ] <prop:unramified-reciprocity-explicit-formula>
 
 #proof[
-  dimostrazione
+  Let $tilde(chi) : "Gal"(L|K) -> ZZ\/n$ be a character and let $chi$ be its lift on $G_K$. By #ref(<prop:hilbert-symbol-frobenius>) we have
+  $
+    tilde(chi)(rho_(L|K)(b)) = (chi,b)_K = tilde(chi)(F^(v(b))).
+  $
+  Since this holds for every character in $"Hom"("Gal"(L|K),ZZ\/n)$, by duality $rho_(L|K)(b) = F^(v(b))$.
 ]
 
 #corollary[
@@ -936,10 +1056,14 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
   1. The element $u$ is a unit (i.e. $v(u) = 0$);
   2. The element $u$ is a norm (i.e. $u in N_(L|K)(L^times)$);
   3. The element $u in ker rho_(L|K)$.
-]
+] <cor:unramified-unit-norm-characterization>
 
 #proof[
-  dimostrazione
+  - #boxed[$1. ==> 2.$] Let $G = "Gal"(L|K)$. From the exact sequence $1 -> cal(U)_L^((1)) -> cal(U)_L -> lambda^times -> 1$ we extract
+    $
+      0 = H^2(G,cal(U)_L^((1))) --> H^2(G,cal(U)_L) --> H^2(G,lambda^times) = 0,
+    $
+    (see #ref(<prop:unit-reduction-isomorphism>) and #ref(<example:trivial-finite-field-cohomology>)). We deduce $0 = H^2(G,cal(U)_L) tilde.eq U_K\/N_(L|K)(cal(U)_L)$, therefore if $u$ is a unit then it is also a norm.
 ]
 
 #corollary[
@@ -973,10 +1097,21 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
     rho_K : K^times tilde.eq cal(U)_K times ZZ -> "Gal"(K^"ab"|K^"nr") times hat(ZZ) tilde.eq G_K^"ab".
   $
   The map is an isomorphism on the first factor and the inclusion $ZZ arrow.hook hat(ZZ)$ on the second factor.
-]
+] <cor:local-absolute-galois-splitting>
 
 #proof[
-  dimostrazione
+  By #ref(<cor:unramified-unit-norm-characterization>) if $u in cal(U)_K$ is a unit then $u in N_(L|K)(L^times)$ for every unramified extension $L|K$. Moreover, by #ref(<thm:local-reciprocity-isomorphism>) this shows $rho_(L|K)(u) = 0 in "Gal"(L|K)$ for every such $L|K$. By taking the inverse limit the projection of $rho_K (u)$ in $"Gal"(K^"nr"|K)$ must be $0$, so the left map exists and the left square commutes.
+
+  The right square commutativity follows from #ref(<prop:unramified-reciprocity-explicit-formula>).
+
+  Pick a uniformiser $pi$ of $K$. The maps
+  $
+    ZZ & --> K^times, & wide "Gal"(K^"nr"|K) & --> G_K^"ab", \
+    1 & mapsto.long pi, & wide F & mapsto.long rho_K (pi),
+  $
+  define sections on their respective rows, which therefore split.
+
+  By #ref(<thm:local-reciprocity-isomorphism>) and #ref(<thm:existence-theorem>) the map $rho_K$ induces an isomorphism $hat(K^times) arrow.tilde G_K^"ab"$. We deduce the left map is indeed an isomorphism.
 ]
 
 #proposition[
@@ -987,7 +1122,17 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
 ]
 
 #proof[
-  dimostrazione
+  Let $pi$ be a uniformiser of $K$. During the proof of #ref(<cor:local-absolute-galois-splitting>) we have seen
+  $
+    G_K^"ab" tilde.eq "Gal"(K^"ab"|K^"nr") times "Gal"(K^"nr"|K) tilde.eq "Gal"(K_pi|K) times hat(ZZ),
+  $
+  where $K_pi$ is the fixed field of $rho_K (pi)$.
+  
+  By construction, $rho_K (pi)$ has trivial image in $"Gal"(K_pi|K)$. In particular, if $L|K$ is a finite subextension of $K_pi|K$, then $rho_(L|K)(pi) = 1$ and by #ref(<thm:local-reciprocity-isomorphism>) we have $pi in N_(L|K)(L^times)$. From hypothesis 1. we have $psi_(L|K)(pi)=1$.
+
+  If $L|K$ is a finite subextension of $K^"nr"|K$, then by #ref(<prop:unramified-reciprocity-explicit-formula>) and hypothesis 2. we have $rho_(L|K)(pi) = F = psi_(L|K)(pi)$.
+  
+  We deduce $psi_K (pi) = rho_K (pi)$. Let $u in cal(U)_K$ be a unit, the element $u pi$ is also a uniformiser, hence by the same argument $psi_K (u pi) = rho_K (u pi)$. Since the maps are homomorphisms, we deduce $psi_K (u) = rho_K (u)$. Since $K^times$ is generated by $pi$ and the units $cal(U)_K$, the maps are equal.
 ]
 
 #lemma[
@@ -997,7 +1142,9 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
 ]
 
 #proof[
-  dimostrazione
+  The extension is the splitting field of the cyclotomic polynomial $Phi_n (x)$ and its Galois group is $(ZZ\/n ZZ)^times$.
+  1. The polynomial $Phi_n (x)$ is irreducible $mod p$, therefore $FF_p (mu_n)$ is the splitting field of $Phi_n (x)$ over $FF_p$. In particular, the extension is unramified.
+  2. We have $Phi_(p^r)(x) = (x^(p^r) - 1) \/ (x^(p^(r-1)) - 1)$. When we reduce $mod p$ we get $Phi_(p^r)(x) = (x-1)^p$, therefore the extension is totally ramified.
 ]
 
 #corollary[
@@ -1005,7 +1152,7 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
   $
     "Gal"(QQ_p (mu_infinity)|QQ_p) tilde.eq "Gal"(QQ_p^"nr"|QQ_p) times "Gal"(QQ_p (mu_(p^infinity))|QQ_p) tilde.eq hat(ZZ) times ZZ_p^times.
   $
-]
+] <cor:cyclotomic-galois-splitting>
 
 #proposition(title: "Local Kronecker-Weber theorem")[
   $
@@ -1016,5 +1163,13 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
 As an application of the local Kronecker–Weber theorem, we will establish the global Kronecker–Weber theorem at the beginning of the next chapter.
 
 #proof[
-  dimostrazione
+  We have inclusions of fields $QQ_p subset QQ_p^"nr" subset QQ_p (mu_infinity) subset.eq QQ_p^"ab"$. There is a surjection $"Gal"(QQ_p^"ab"|QQ_p^"nr") ->> "Gal"(QQ_p (mu_infinity)|QQ_p^"nr")$. By #ref(<cor:local-absolute-galois-splitting>) and #ref(<cor:cyclotomic-galois-splitting>) we get
+  $
+    ZZ_p^times tilde.eq cal(U)_(QQ_p) tilde.eq "Gal"(QQ_p^"ab"|QQ_p^"nr") ->> "Gal"(QQ_p (mu_infinity)|QQ_p^"nr") tilde.eq "Gal"(QQ_p (mu_(p^infinity))|QQ_p) tilde.eq ZZ_p^times.
+  $
+  If $p > 2$ we have $ZZ_p^times tilde.eq (ZZ\/(p-1)ZZ) times ZZ_p$, if $p = 2$ we have $ZZ_2^times tilde.eq (ZZ\/2 ZZ) times ZZ_2$. In either case we can write them as inverse limits
+  $
+    ZZ_p^times tilde.eq lim_<-- ZZ_p^times \/ p^r ZZ_p^times.
+  $
+  On every $mod p^r$ quotient the surjection induces an isomorphism, hence it is an isomorphism itself. We conclude $QQ_p^"ab" = QQ_p (mu_infinity)$.
 ]
