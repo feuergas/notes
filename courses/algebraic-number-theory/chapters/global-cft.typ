@@ -115,6 +115,13 @@ In particular, the local norm maps $N_(L_w|K_v) : L_w^times -> K_v^times$ induce
   $
 ]
 
+#remark[
+  If $L|K$ is Galois then $"Gal"(L|K)$ acts transitively on the places over $v$. In particular, the norm is invariant over these, i.e. $N_(L_w|K_v)(L_w)$ does not depend on the choice of $w|v$. When $L|K$ is Galois we can therefore pick a $w$ over every place $v$ and write
+  $
+    (N_(L|K)(underline(a)))_v = N_(L_w|K_v)(a_w).
+  $
+]
+
 #definition(title: "Global reciprocity map")[
   The #term[global reciprocity map] is
   $
@@ -166,6 +173,39 @@ $
 ]
 
 === Proof over $QQ$
+
+#lemma[
+  Let $L|K$ be a finite extension. There is a commutative diagram
+// https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJJX0wiXSxbMSwwLCJHX0xeXCJhYlwiIl0sWzAsMSwiSV9LIl0sWzEsMSwiR19LXlwiYWJcIiJdLFswLDEsInJob19MIl0sWzIsMywicmhvX0siXSxbMCwyLCJOXyhMfEspIiwyXSxbMSwzXV0=
+#align(center, diagram({
+	node((0, 0), [$I_L$])
+	node((1, 0), [$G_L^"ab"$])
+	node((0, 1), [$I_K$])
+	node((1, 1), [$G_K^"ab"$])
+	edge((0, 0), (1, 0), [$rho_L$], label-side: left, "->")
+	edge((0, 1), (1, 1), [$rho_K$], label-side: left, "->")
+	edge((0, 0), (0, 1), [$N_(L|K)$], label-side: right, "->")
+	edge((1, 0), (1, 1), "->")
+}))
+] <lemma:norm-restriction-dual-idele>
+
+#proof[
+  Apply #ref(<lemma:norm-restriction-dual>) in every finite component.
+]
+
+#corollary[
+  $
+    N_(L|K)(I_L) subset.eq ker rho_(L|K).
+  $
+] <cor:norm-trivial-reciprocity>
+
+#proof[
+  From the commutativity of the diagram in #ref(<lemma:norm-restriction-dual-idele>) the maps
+  $
+    I_L -->^(N_(L|K)) I_K -->^(rho_K) G_K^"ab" --> "Gal"(L|K), wide I_L -->^(rho_L) G_L^"ab" --> G_K^"ab" --> "Gal"(L|K),
+  $
+  coincide. Since $"coker"(G_L^"ab" -> G_K^"ab") tilde.eq "Gal"(L|K)$ the latter is trivial.
+]
 
 long and involved dimostrazione :(
 
@@ -231,7 +271,7 @@ not too long nor involved dimostrazione :/
 	edge((0, -1), (0, 0), [$N_(L|K)$], label-side: left, "->")
 	edge((-1, -1), (-1, 0), [$N_(L|K)$], label-side: right, "->")
 }))
-  guarantees it induces a norm map on the quotient $N_(L|K) : C_L -> C_K$.
+  guarantees that the induced map on the quotient $N_(L|K) : C_L -> C_K$ is well defined.
 ]
 
 #theorem(title: "Global reciprocity isomoprhism")[
@@ -240,3 +280,181 @@ not too long nor involved dimostrazione :/
     overline(rho)_(L|K) : C_K \/ N_(L|K)(C_L) -->^tilde "Gal"(L|K).
   $
 ] <thm:global-reciprocity-isomorphism>
+
+#remark[
+  Such a map exists. Indeed, from #ref(<cor:norm-trivial-reciprocity>) by passing to the quotient we deduce $N_(L|K)(C_L) subset.eq ker tilde(rho)_(L|K)$.
+]
+
+#proof[
+  The proof relies on the following two facts:
+  1. The map $tilde(rho)_(L|K) : C_K -> "Gal"(L|K)$ is surjective.
+  2. We have $bar(C_K \/ N_(L|K)(C_L)) <= [L:K]$.
+  We shall prove them later, using analytic methods.
+]
+
+An important reformulation of #ref(<thm:global-reciprocity-isomorphism>) is the following: there is an exact sequence
+$
+  K^times \/ N_(L|K)(L^times) -->^((*)) I_K \/ N_(L|K)(I_L) -->^(rho_(L|K)) "Gal"(L|K) --> 0.
+$
+By the _Hasse norm theorem_, when $L|K$ is cyclic the map $(*)$ is injective (this is an example of a _local-global principle_: in this case, an element is a global norm if and only if it is a norm locally everywhere).
+Moreover, in the Galois case we have
+$
+  I_K \/ N_(L|K)(I_L) tilde.eq plus.big.o_v K_v^times \/ N_(L_w|K_v)(L_w^times).
+$
+If we let $"Gal"(L|K) tilde.eq ZZ\/n$ by #ref(<lemma:brauer>) we obtain the exact sequence
+$
+  0 --> "Br"(L|K) --> plus.big.o_v "Br"(L_w|K_v) -->^(sum "inv"_v) ZZ\/n --> 0.
+$
+
+#new-theorem(kind: "fact", numbering: false)[
+  $
+    "Br"(K) = union.big_("finite cyclic" L|K) "Br"(L|K).
+  $
+]
+
+Due to the fact, we obtain the following theorem:
+
+#theorem(title: "Albert-Brauer-Hasse-Noether")[
+  Let $K$ be a number field. There is an exact sequence
+  $
+    0 --> "Br"(K) --> plus.big.o_v "Br"(K_v) -->^(sum "inv"_v) QQ\/ZZ --> 0.
+  $
+]
+
+=== The existence theorem
+
+We shall now prove the global analogue of #ref(<thm:existence-theorem>).
+
+#definition(title: "Norm subgroups")[
+  A subgroup $H <= C_K$ is a #term[norm subgroup] if there is a finite abelian extension $L|K$ such that $H = N_(L|K)(C_L)$.
+]
+
+#corollary[
+  Let $L_1,L_2|K$ be two finite abelian extensions. We have
+  $
+    L_1 = L_2 <==> N_(L_1|K)(C_(L_1)) = N_(L_2|K)(C_(L_2)).
+  $
+]
+
+#proof[
+  Analogous to the local case, see #ref(<cor:extension-norm-uniqueness>).
+]
+
+#new-theorem(kind: "facts", numbering: false)[
+  We endow $C_K$ with the quotient topology induced from $I_K$.
+  - The subset $K^times subset I_K$ is closed an discrete ($=>C_K$ is Hausdorff);
+  - The group $I_K$ is locally compact ($=> C_K$ is also locally compact);
+  - The norm $N_(L|K) : I_L -> I_K$ is continuous ($=> N_(L|K) : C_L -> C_K$ is also continuous).
+]
+
+#lemma[
+  If $L|K$ is a finite abelian extension then $N_(L|K)(C_L)$ is an open subset of $C_K$ of finite index.
+]
+
+#proof[
+  dimostrazione
+]
+
+#lemma[
+  Let $H <= C_K$ be an open subgroup of finite index.
+  1. If there is a finite cyclic extension $L|K$ such that $N_(L|K)^(-1)(H) subset.eq C_L$ is a norm subgroup then $H$ is a norm subgroup.
+  2. If $H$ contains a norm subgroup then it is a norm subgroup.
+]
+
+#proof[
+  dimostrazione
+]
+
+#proposition[
+  Let $n > 0$. If every open subgroup of $C_K(mu_n)$ containing $n C_K(mu_n)$ is a norm subgroup, the same holds for $C_K$.
+]
+
+#proof[
+  dimostrazione
+]
+
+We may therefore assume $mu_n subset K$. Indeed, by Kummer theory every fininte abelian extension of exponent $n$ is generated by a finite number of $n$-th roots.
+
+#definition(title: $S$ + "-units")[
+  Let $S$ be a finite set of places such that $Omega_infinity subset.eq S$. The #term[$S$-units] in $K$ are the subset
+  $
+    cal(O)_S^times := {a in K^times : v(a) = 0 "for every" v in.not S}.
+  $
+]
+
+#theorem(title: "Dirichlet " + $S$ + "-unit theorem")[
+  $
+    cal(O)_S^times = mu_K times ZZ^(bar(S) - 1).
+  $
+]
+
+Here we denote by $mu_K$ the roots of unity in $K$. Recall that in $S$ we count pairs of conjugate complex places as one.
+
+If $mu_n subset K$ then $bar(mu_K)$ is divisible by $n$, hence we have $cal(O)_S^times \/ cal(O)_S^(times n) tilde.eq (ZZ\/n)^bar(S)$. The extension $L^S := K(root(n, cal(O)_S^times))$ is generated by the $n$-th roots of a basis of $(O)_S^times \/ cal(O)_S^(times n)$, in particular it is finite.
+From Kummer theory we have the identification
+$
+  K^times \/ K^(times n) & -->^tilde H^1(K,mu_n) tilde.eq & & "Hom"(G_K^"ab",ZZ\/ n), \
+  cal(O)_S^times \/ cal(O)_S^(times n) & --> & & "Hom"("Gal"(L^S|K),ZZ\/n).
+$
+From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
+
+#definition(title: "Large enough subset of places")[
+  We say a subset $S subset.eq Omega_K$ is #term[large enough] if it contains $Omega_infinity$ and a finite set of places $v$ corresponding to some prime ideals $frak(p)_v$ that generate $"Cl"(K)$.
+]
+
+#lemma[
+  Let $S$ be large enough.
+  1. Consider
+    $
+      I^S := product_(v in S) K_v^times times product_(v in.not S) cal(U)_(K_v) subset I_K,
+    $
+    the composite map $I^S -> I_K -> C_K$ is surjective.
+  2. If moreover $mu_n subset K$, then
+    $
+      ker(cal(O)_S^times --> product_(v in S) K_v^times\/K_v^(times n)) = cal(O)_S^(times n).
+    $
+]
+
+#proof[
+  dimostrazione
+]
+
+#proposition[
+  Suppose $mu_n subset K$ and let $S$ be large enough. Then the norm subgroup $N_(L^S|K)(C_(L^S)) subset.eq C_K$ is given by the quotient of
+  $
+    E_n^S := product_(v in S) K_v^(times n) times product_(v in.not S) cal(U)_(K_v) subset I_K.
+  $
+]
+
+#proof[
+  dimostrazione
+]
+
+
+#theorem(title: "Existence theorem")[
+  For every open subgroup of finite index $H <= C_K$ there exists a unique finite abelian extension $L|K$ such that $H = N_(L|K)(C_L)$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#definition(title: "Class field")[
+  Such a field $L$ is called the #term[class field] associated with $H$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#remark[
+  If we let $H$ to be the image in $C_K$ of $product_(v in Omega_f) cal(U)_(K_v) times product_(v in Omega_infinity) K_v^times$ then the quotient
+  $
+    C_K \/ H tilde.eq plus.big.o_(v in Omega_f) ZZ\/K^times tilde.eq "Cl"(K)
+  $
+  is the ideal class group. It is finite.
+]
+
+#definition(title: "Hilbert class field")[
+  The class field of such $H$ is called the #term[Hilbert class field] of $K$.
+]

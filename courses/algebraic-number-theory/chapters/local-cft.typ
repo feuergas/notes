@@ -804,16 +804,16 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
 
 #lemma[
   Let $L|K$ be a finite extension. There is a commutative diagram
-// https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJMXnRpbWVzIl0sWzEsMCwiR19MXlwiYWJcIiJdLFswLDEsIktedGltZXMiXSxbMSwxLCJHX0teXCJhYlwiIl0sWzAsMSwicmhvX0siXSxbMiwzLCJyaG9fTCJdLFswLDIsIk5fKEx8SykiLDJdLFsxLDNdXQ==
+// https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJMXnRpbWVzIl0sWzEsMCwiR19MXlwiYWJcIiJdLFswLDEsIktedGltZXMiXSxbMSwxLCJHX0teXCJhYlwiIl0sWzAsMSwicmhvX0wiXSxbMiwzLCJyaG9fSyJdLFswLDIsIk5fKEx8SykiLDJdLFsxLDNdXQ==
 #align(center, diagram({
-	node((-1, -1), [$L^times$])
-	node((0, -1), [$G_L^"ab"$])
-	node((-1, 0), [$K^times$])
-	node((0, 0), [$G_K^"ab"$])
-	edge((-1, -1), (0, -1), [$rho_K$], label-side: left, "->")
-	edge((-1, 0), (0, 0), [$rho_L$], label-side: left, "->")
-	edge((-1, -1), (-1, 0), [$N_(L|K)$], label-side: right, "->")
-	edge((0, -1), (0, 0), "->")
+	node((0, 0), [$L^times$])
+	node((1, 0), [$G_L^"ab"$])
+	node((0, 1), [$K^times$])
+	node((1, 1), [$G_K^"ab"$])
+	edge((0, 0), (1, 0), [$rho_L$], label-side: left, "->")
+	edge((0, 1), (1, 1), [$rho_K$], label-side: left, "->")
+	edge((0, 0), (0, 1), [$N_(L|K)$], label-side: right, "->")
+	edge((1, 0), (1, 1), "->")
 }))
   where the map between Galois groups is given by the dual of the restriction map.
 ] <lemma:norm-restriction-dual>
@@ -854,7 +854,7 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
     L_1 subset.eq L_2 <==> N_(L_1|K)(L_1^times) supset.eq N_(L_2|K)(L_2^times).
   $
   In particular finite abelian extensions are characterized by the images of their norms in $K^times$.
-]
+] <cor:extension-norm-uniqueness>
 
 #proof[
   dimostrazione
