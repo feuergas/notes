@@ -932,7 +932,7 @@ is guaranteed by the canonical isomorphism between a finite group (see #ref(<pro
   $
     rho_(K,n) : K^times \/ K^(times n) --> G_K^"ab"\/n.
   $
-]
+] <cor:surjective-reciprocity-map>
 
 #proof[
   By #ref(<prop:galois-abelian-torsion-finite>) the quotient $G_K^"ab"\/n$ is finite, therefore there is an abelian finite extension $L|K$ such that $G_K^"ab"\/n tilde.eq "Gal"(L|K)$. From #ref(<thm:local-reciprocity-isomorphism>) the reciprocity map $rho_(L|K)$ is surjective. In particular the map induced on the quotient $rho_(K,n)$ is also surjective.
@@ -1007,14 +1007,39 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
 	edge((-1, -1), (-1, 0), [$sigma$], label-side: right, "->")
 	edge((0, -1), (0, 0), [$tau |-> sigma tau sigma^(-1)$], label-side: left, "->")
 }))
-]
+] <lemma:reciprocity-conjugation>
 
 #theorem[
   For every $n > 0$ any equivalent condition of #ref(<lemma:galois-torsion-isomorphism>) is true.
 ]
 
 #proof[
-  dimostrazione
+  Define $tau_n : H^1(K,mu_n) -> "Hom"(H^1(K,ZZ\/n),ZZ\/n)$, it identifies with the map $rho_(K,n)$.
+  - #boxed[$mu_n subset K$] From #ref(<cor:surjective-reciprocity-map>) the map $tau_n$ is surjective. Moreover, since $H^1(K,mu_n) tilde.eq H^1(K,ZZ\/n)$, it is an isomorphism and condition 1. holds.
+  - #boxed[reduction to prime powers] If $n = p_1^m_1 dots p_r^m_r$ then we have $H^1(K,ZZ\/n) tilde.eq plus.big.o_i H^1(K,ZZ\/p_i^m_i)$ and $tau_n$ is the direct sum of the $tau_(p_i)$. We can therefore restrict to the case $n = p^m$.
+
+  Let $L := K(mu_n)$, we know the conditions hold for $L$. We shall prove condition 3. holds for $K$.
+  Let $K^(times n) subset.eq H subset.eq K^times$ and define $H_L := N_(L|K)^(-1)(H)$. By multiplicativity of $N_(L|K)$ we get $L^(times n) subset.eq H_L subset.eq L^times$, therefore by the lemma there is a finite abelian extension $M|L$ such that $N_(M|L)(M^times) = H_L$. By transitivity, we get $H = N_(L|K)(H_L) = N_(M|K)(M^times)$. We need to show $M|K$ is a finite abelian extension.
+  - #boxed[$M|K$ is Galois] We need to check that for every $sigma in G_K$ it holds $sigma(M) = M$. Since $L|K$ is Galois, we have $sigma(L) = L$ and we may identify $sigma$ with its image in $"Gal"(L|K)$. The extension $sigma(M)|L$ is also abelian and we have $"Gal"(sigma(M)|L) tilde.eq "Gal"(M|L)$. We get
+    $
+      N_(M|L)(M^times) = H_L = sigma(H_L) = sigma(N_(M|L)(M^times)) = N_(sigma(M)|L)(sigma(M)^times).
+    $
+    Indeed, $sigma(H_L) = H_L$ since for every $x in H_L$ we have $N_(L|K)(sigma(x)) = N_(L|K)(x)$. By #ref(<cor:extension-norm-uniqueness>) we get $sigma(M) = M$.
+  - #boxed[$M|K$ is abelian] We shall use the following criterion: if $G$ is a finite group such that $G\/Z(G)$ is cyclic, then $G$ is abelian.
+    Let $p > 2$ (the case $p=2$ is similar but requires two iterations of the argument), the quotient
+    $
+      "Gal"(M|K)\/"Gal"(M|L) tilde.eq "Gal"(L|K) tilde.eq (ZZ\/p^r ZZ)^times
+    $
+    is cyclic. It is enough to show $"Gal"(M|L) subset.eq Z("Gal"(M|K))$ to conclude.
+    Let $sigma in "Gal"(M|K)$ and $tau in "Gal"(M|L)$, we need to show $tau = sigma tau sigma^(-1)$. The reciprocity map $rho_(M|L) : L^times -> "Gal"(M|L)$ is surjective, let $x in L^times$ be an element such that $rho_(M|L)(x) = tau$. Extend $sigma$ to an automorphism of $overline(K)$, we have $sigma(L) = L$ since $L|K$ is Galois. By #ref(<cor:extension-norm-uniqueness>) we have $sigma tau sigma^(-1) = sigma rho_(M|L)(x) sigma^(-1) = rho_(M|L)(sigma(x))$. We get
+    $
+      N_(L|K)(x sigma(x)^(-1)) = 1 in H ==> x sigma(x)^(-1) in H_L = N_(M|L)(M^times) = ker rho_(M|L)
+    $
+    by #ref(<thm:local-reciprocity-isomorphism>). In particular,
+    $
+      sigma tau sigma^(-1) = rho_(M|L)(sigma(x)) = rho_(M|L)(x) = tau,
+    $
+    as we wanted.
 ]
 
 #corollary(title: "Existence theorem")[
