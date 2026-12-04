@@ -958,7 +958,7 @@ Vediamo ora come applicare #link(<eq:optVI>)[opt VI] per caratterizzare i giochi
 #proposition[
   Siano
   - $S_2$ chiuso e convesso
-  - ogni $u_2 (dot, x_2)$ differenziabile e concava su $S_1$
+  - ogni $u_2 (x_1, dot)$ differenziabile e concava su $S_2$
   Poniamo $
   g(x_1, x_2) = sup {nabla_2 u_2 (x_1, x_2)^T (y_2 - x_2) : y_2 in S_2}
   $
