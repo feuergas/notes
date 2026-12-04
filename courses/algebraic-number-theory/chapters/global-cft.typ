@@ -323,7 +323,7 @@ Due to the fact, we obtain the following theorem:
 
 === The existence theorem
 
-We shall now prove the global analogue of #ref(<thm:existence-theorem>).
+We shall now prove the global analogue of #ref(<thm:local-existence-theorem>).
 
 #definition(title: "Norm subgroups")[
   A subgroup $H <= C_K$ is a #term[norm subgroup] if there is a finite abelian extension $L|K$ such that $H = N_(L|K)(C_L)$.
@@ -419,6 +419,18 @@ From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
   dimostrazione
 ]
 
+#lemma[
+  If $K_v | QQ_p$ is a finite extension, then
+  $
+    |K_v^times \/ K_v^(times n)| = n |mu_n (K_v)| p^(v_p (n) [K_v:QQ_p]).
+  $
+  In particular, if $mu_n in K_v$ this amounts to $n^2 p^(v_p (n) [K_v:QQ_p])$.
+]
+
+#proof[
+  dimostrazione
+]
+
 #proposition[
   Suppose $mu_n subset K$ and let $S$ be large enough. Then the norm subgroup $N_(L^S|K)(C_(L^S)) subset.eq C_K$ is given by the quotient of
   $
@@ -433,7 +445,7 @@ From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
 
 #theorem(title: "Existence theorem")[
   For every open subgroup of finite index $H <= C_K$ there exists a unique finite abelian extension $L|K$ such that $H = N_(L|K)(C_L)$.
-]
+] <thm:global-existence-theorem>
 
 #proof[
   dimostrazione
@@ -441,10 +453,6 @@ From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
 
 #definition(title: "Class field")[
   Such a field $L$ is called the #term[class field] associated with $H$.
-]
-
-#proof[
-  dimostrazione
 ]
 
 #remark[
@@ -457,4 +465,35 @@ From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
 
 #definition(title: "Hilbert class field")[
   The class field of such $H$ is called the #term[Hilbert class field] of $K$.
+]
+
+#lemma[
+  There is a (non-canonical) decomposition $C_K tilde.eq C_K^1 times RR_(>0)$ for some compact group $C_K^1$.
+] <lemma:idele-class-group-decomposition>
+
+#proof[
+  dimostrazione
+]
+
+#theorem[
+  The global reciprocity map $tilde(rho)_K : C_K -> G_K^"ab"$ is continuous and surjective. Its kernel is the connected component of the identity $C_K^0 subset C_K$, hence we get an isomorphism of topological groups
+  $
+    C_K\/C_K^0 tilde.eq G_K^"ab".
+  $
+]
+
+#remark[
+  We have
+  $
+    C_K^0 tilde.eq ((hat(Z) times RR)\/ZZ)^(r+s-1) times (SS^1)^2 times RR_(>0)^times,
+  $
+  where $r$ is the number of real places and $s$ is the number of complex places of $K$. In particular, the group $C_K^0$ is divisible. Moreover, since $G_K^"ab"$ is profinite, it is the maximal divisible subgroup of $C_K$. Therefore for every $n>0$ the map $hat(rho)_(K,n) : C_K\/n -> G_K^"ab"\/n$ is an isomorphism.
+]
+
+#proof[
+  It is continuous: #exercise
+
+  Since $G_K^"ab"$ is a totally disconnected group we have $C_K^0 subset.eq ker tilde(rho)_K$. In particular, $RR_(>0) subset.eq ker tilde(rho)_K$ and by #ref(<lemma:idele-class-group-decomposition>) we deduce $tilde(rho)_K (C_K) = tilde(rho)_K (C_K^1)$. Since $C_K^1$ is compact, its image in $C_K^"ab"$ is compact. The group $C_K^"ab"$ is Hausdorff, therefore $tilde(rho)_K (C_K^1)$ is closed in $C_K^"ab"$. Moreover, since on every finite quotient $tilde(rho)_K$ is surjective, we deduce $tilde(rho)_K (C_K^1)$ is also dense in $G_K^"ab"$. We conclude that $tilde(rho)_K$ is surjective.
+
+  Applying the lemma once more, the group $C_K\/C_K^0$ is a quotient of $C_K^1$, therefore it is compact. By definition it is also totally disconnected, hence it is a profinite group ($C_K$ is Hausdorff and $C_K^0$ is closed). Let $x in C_K\/C_K^0$ be a non-trivial element. Since the intersection of a basis of open neighbourhoods of $0$ is trivial, there must be an open subset $overline(U) subset C_K\/C_K^0$ of finite index that does not contain $x$. Its preimage $U subset C_K$ is still open of finite index. By #ref(<thm:global-existence-theorem>) there is a finite abelian extension $L|K$ such that $U=N_(L|K)(C_L)$. By #ref(<thm:global-reciprocity-isomorphism>) this means $x$ has non-trivial image in $"Gal"(L|K)$, therefore is has non-trivial image in $G_K^"ab"$.
 ]

@@ -1050,7 +1050,7 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
     {"finite abelian extensions of" K} & <-->^(1:1) {"finite index subgroups of" K^times}, \
     L & mapsto.long N_(L|K)(L^times).
   $
-] <thm:existence-theorem>
+] <thm:local-existence-theorem>
 
 #remark[
   1. Every finite index subgroup of $K^times$ is open.
@@ -1136,7 +1136,7 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
   $
   define sections on their respective rows, which therefore split.
 
-  By #ref(<thm:local-reciprocity-isomorphism>) and #ref(<thm:existence-theorem>) the map $rho_K$ induces an isomorphism $hat(K^times) arrow.tilde G_K^"ab"$. We deduce the left map is indeed an isomorphism.
+  By #ref(<thm:local-reciprocity-isomorphism>) and #ref(<thm:local-existence-theorem>) the map $rho_K$ induces an isomorphism $hat(K^times) arrow.tilde G_K^"ab"$. We deduce the left map is indeed an isomorphism.
 ]
 
 #proposition[
