@@ -467,9 +467,40 @@ From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
   The class field of such $H$ is called the #term[Hilbert class field] of $K$.
 ]
 
+#definition(title: "Idele module")[
+  We define the #term[idele module] map $N : I_K -> RR_(>= 0)$ as
+  $
+    N(a) := product_(v in Omega_K) |a_v|_v.
+  $
+]
+
+Recall that the absolute value $|dot|_v : K_v -> RR_(>=0)$ on every place $v in Omega_K$ is given by:
+- #boxed[$v$ finite] Let $p_v in cal(O)_K$ be prime associated to the place $v$. We let $|a_v|_v = |cal(O)_K\/p_v|^(-v(a_v))$;
+- #boxed[$v$ real] The usual real absolute value $|a_v|_RR = |a_v|$;
+- #boxed[$v$ complex] The square root of complex absolute value $|a_v|_CC = sqrt(|a_v|)$.
+
+#remark[
+  On elements of the base field $a in K^times$ we have $N(a)=1$. Therefore the module map descends on the idele class group $overline(N) : C_K -> RR_(>=0)$.
+]
+
+#definition(title: "Module one idele classes")[
+  We set
+  $
+    C_K^1 := ker(C_K -->^overline(N) RR_(>=0))
+  $
+]
+
 #lemma[
-  There is a (non-canonical) decomposition $C_K tilde.eq C_K^1 times RR_(>0)$ for some compact group $C_K^1$.
+  There is a (non-canonical) decomposition $C_K tilde.eq C_K^1 times RR_(>0)$.
 ] <lemma:idele-class-group-decomposition>
+
+#proof[
+  dimostrazione
+]
+
+#proposition[
+  The topological group $C_K^1$ is compact.
+]
 
 #proof[
   dimostrazione
@@ -496,4 +527,96 @@ From duality of finite groups we deduce $"Gal"(L^S|K) tilde.eq (ZZ\/n)^bar(S)$.
   Since $G_K^"ab"$ is a totally disconnected group we have $C_K^0 subset.eq ker tilde(rho)_K$. In particular, $RR_(>0) subset.eq ker tilde(rho)_K$ and by #ref(<lemma:idele-class-group-decomposition>) we deduce $tilde(rho)_K (C_K) = tilde(rho)_K (C_K^1)$. Since $C_K^1$ is compact, its image in $C_K^"ab"$ is compact. The group $C_K^"ab"$ is Hausdorff, therefore $tilde(rho)_K (C_K^1)$ is closed in $C_K^"ab"$. Moreover, since on every finite quotient $tilde(rho)_K$ is surjective, we deduce $tilde(rho)_K (C_K^1)$ is also dense in $G_K^"ab"$. We conclude that $tilde(rho)_K$ is surjective.
 
   Applying the lemma once more, the group $C_K\/C_K^0$ is a quotient of $C_K^1$, therefore it is compact. By definition it is also totally disconnected, hence it is a profinite group ($C_K$ is Hausdorff and $C_K^0$ is closed). Let $x in C_K\/C_K^0$ be a non-trivial element. Since the intersection of a basis of open neighbourhoods of $0$ is trivial, there must be an open subset $overline(U) subset C_K\/C_K^0$ of finite index that does not contain $x$. Its preimage $U subset C_K$ is still open of finite index. By #ref(<thm:global-existence-theorem>) there is a finite abelian extension $L|K$ such that $U=N_(L|K)(C_L)$. By #ref(<thm:global-reciprocity-isomorphism>) this means $x$ has non-trivial image in $"Gal"(L|K)$, therefore is has non-trivial image in $G_K^"ab"$.
+]
+
+#definition(title: "Modulus")[
+  A #term[modulus] is an element of the free abelian monoid on $Omega_K$. It can be written as a formal product
+  $
+    frak(m) = product_(v in Omega_K) v^(n_v),
+  $
+  where $n_v in ZZ_(>=0)$ and they are almost all $0$.
+  Set $v(frak(m)) = n_v$, we say that $frak(m)$ divides $frak(m)'$ when $v(frak(m))<=v(frak(m)')$.
+]
+
+#remark[
+  When $n_v = 0$ for every infinite place $v in Omega_infinity$, a modulus $frak(m)$ corresponds to an ideal in $cal(O)_K$.
+]
+
+Consider the subgroups $cal(U)_v^((n_v)) subset.eq K_v^times$ given by
+$
+  cal(U)_v^((n_v)) := cases(
+    cal(U)_(K_v)^((n_v)) & "if" v "is finite",
+    RR^times & "if" v "is real and" n_v = 0,
+    RR^times_(>0) & "if" v "is real and" n_v > 0,
+    CC^times & "if" v "is complex"
+  )
+$
+For any modulus $frak(m)$ we set accordingly
+$
+  I_K^frak(m) := product_(v in Omega_K) cal(U)_v^((n_v)) subset I_K, wide C_K^frak(m) := I_K^frak(m)\/K^times subset C_K.
+$
+
+#lemma[
+  The open subgroups of finite index of $C_K$ are all and only the subgroups that contain some $C_K^frak(m)$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#definition(title: "Ray class field")[
+  The #term[ray class field] for the modulus $frak(m)$ is the finite abelian extension $K^frak(m)|K$ such that $"Gal"(K^frak(m)|K) tilde.eq C_K\/C_K^frak(m)$.
+]
+
+#remark[
+  By the existence theorem (#ref(<thm:global-existence-theorem>)) the ray class field is well defined for every modulus.
+  
+  When $frak(m)=1$ the associated ray class field is the #term[Hilbert class field] of $K$ we already encountered, denoted by $H_K$.
+]
+
+#corollary[
+  Every finite abelian extension is contained in some ray class field $K^frak(m)$.
+]
+
+#example[
+  1. When $frak(m)=1$ we get $I_K^frak(m) = product_(v in Omega_f) cal(U)_(K_v) times product_(v in Omega_infinity) K_v^times$. The quotient $I_K\/I_K^frak(m) tilde.eq cal(J)_K$ is the group of fractional ideals of $K$. Its image in the quotient is $C_K\/C_K^frak(m) tilde.eq "Cl"(K) tilde.eq "Gal"(H_K|K)$, the ideal class group of $K$.
+  2. When $K=QQ$ then a modulus is either of the form $m$ or $m infinity$, with $m in ZZ_(>=0)$. In fact, $QQ$ has only one archimedean place. We have $QQ^(m infinity) = QQ(mu_m)$.
+]
+
+#definition(title: "Conductor")[
+  Let $L|K$ be a finite abelian extension. Its #term[conductor] is
+  $
+    frak(f) := gcd{frak(m) : L subset.eq K^frak(m)}
+  $
+]
+
+#proposition[
+  We have $frak(f) = product_(v in Omega_K) v^(f_v)$ where
+  $
+    f_v := cases(
+      min{n:cal(U)_K^((n)) in ker rho_(L_w|K_v)} & "if" v "is finite",
+      0 & "if" v "is infinite and" L_w=K_v,
+      1 & "if" v "is infinite and" L_w=CC","K_v=RR,
+    )
+  $
+]
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  A finite place $v$ ramifies in $L$ if and only if $v|frak(f)$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  The Hilbert class field of $K$ is the maximal unramified abelian extension of $K$ in which real places split into two complex places.
+]
+
+#remark(title: "Principal ideal theorem")[
+  Every ideal of $cal(O)_K$ generates a principal ideal in $cal(O)_(H_K)$.
 ]
