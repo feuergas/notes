@@ -1176,7 +1176,7 @@ Scegliendo questo assioma al posto dell'indipendenza e della covarianza la soluz
 
 Un altro sistema di assiomi consiste nell'indebolire l'ottimalità di Pareto e rafforzare la monotonia.
 - *Monotonia forte:* $
-(U,u^*),(hat(U),u^*) in BB, hat(U) subset.eq U ==> psi(hat(U),u^*) = psi(U,u^*)
+(U,u^*),(hat(U),u^*) in BB, hat(U) subset.eq U ==> psi(hat(U),u^*) <= psi(U,u^*)
 $
 - *Ottimalità di Pareto debole:* $
 u > psi(U,u^*) ==> u in.not U
@@ -1506,7 +1506,7 @@ Il nucleo corrisponde alle imputazioni che sono razionali per ogni coalizione in
 Si comporta _quasi_ bene rispetto alla restrizione, infatti vale:
 
 #theorem[
-  Siano $(N,v)$ un gioco coalizionale, $cal(P) in PP(N)$ una partizione dei suoi giocaotori e $(N,v^*)$ il suo #link(<def:super-additive-cover>)[ricoprimento superadditivo]. Vale $
+  Siano $(N,v)$ un gioco coalizionale, $cal(P) in PP(N)$ una partizione dei suoi giocatori e $(N,v^*)$ il suo #link(<def:super-additive-cover>)[ricoprimento superadditivo]. Vale $
   C(N,v,cal(P)) = C(N,v^*) inter X(cal(P),v)
   $
 ]
