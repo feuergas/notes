@@ -1608,7 +1608,7 @@ Il vettore ordinato di insoddisfazione è il vettore ottenuto ordinando in modo 
 Notiamo alcune proprietà del nucleolo:
 - se $K$ è finito il minimo esiste, perciò $cal(N)(N,v,K) != emptyset$
 - è stabile per restrizione, cioè $
-K_1 subset.eq K_2 ==> cal(N)(N,v,K_2) inter K_1 = cal(N)(N,v,K_1)
+K_1 subset.eq K_2 ==> cal(N)(N,v,K_2) inter K_1 subset.eq cal(N)(N,v,K_1)
 $
 - $
 K_1 subset.eq K_2, emptyset != cal(N)(N,v,K_2) subset.eq K_1 ==> cal(N)(N,v,K_2) = cal(N)(N,v,K_1)
