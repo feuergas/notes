@@ -6,9 +6,10 @@ Global class field theory extends the local theory to number fields, describing 
   $
     QQ^"ab" tilde.eq QQ (mu_infinity).
     $
-]
+] <thm:global-kronecker-weber>
 
 #proof[
+  Let $L|QQ$ be a finite abelian extension and let $S$ be the set of primes that ramify in $L$. Denote by $L_p$ the completion of $L$ for a valuation extending the $p$-adic valuation on $QQ$. From the local version of the theorem (#ref(<prop:local-kronecker-weber>)) we have $L_p subset.eq QQ_p (mu_(n_p))$ for some $n_p$. Set $n := product_(p in S)p^(v_p (n_p))$. The extension $L(mu_n)$ is an abelian extension of $QQ$, as it is the composite of the abelian extensions $L|QQ$ and $QQ(mu_n)|QQ$. We shall prove the inclusion $QQ(mu_n) subset.eq L(mu_n)$ is actually an equality.
   dimostrazione
 ]
 
@@ -142,7 +143,7 @@ In particular, the local norm maps $N_(L_w|K_v) : L_w^times -> K_v^times$ induce
   $
   is trivial. In other words, for every $b in K^times$ we have
   $
-    product_(v in Omega_K) rho_(K_v)(b) = 1.
+    sum_(v in Omega_K) rho_(K_v)(b) = 0.
   $
 ] <thm:reciprocity-law>
 
@@ -209,7 +210,98 @@ $
   coincide. Since $"coker"(G_L^"ab" -> G_K^"ab") tilde.eq "Gal"(L|K)$ the latter is trivial.
 ]
 
-long and involved dimostrazione :(
+#new-theorem(kind: "strategy", numbering: false)[
+  To prove #ref(<thm:reciprocity-law>) over $QQ$ we shall define for every $p$ (including $p=infinity$) a homomorphism $psi_p : QQ_p^times -> G_QQ^"ab"$ that satisfies the reciprocity law, then prove this is exactly the reciprocity map $psi_p = rho_(QQ_p)$.
+]
+
+#proof[
+  Fix an element $a_p in QQ_p^times$. To define $psi_p (a_p) in G_QQ^"ab"$, it is enough to define its action on the roots of unity $zeta in mu_(ell^r)$ for every prime $ell$ and $r > 0$ (indeed, recall that $QQ^"ab"=QQ(mu_infinity)$ by #ref(<thm:global-kronecker-weber>)). Fix a prime $ell$ and a root of unity $zeta$ as above.
+  - When $p eq.not ell$ the extension $QQ_p (zeta)|QQ_p$ is unramified and $rho_(QQ_p (zeta)|QQ_p)(a_p)$ acts as $F^(v_p (a_p))$ by #ref(<prop:unramified-reciprocity-explicit-formula>). We therefore define $psi_p (a_p)(zeta) := zeta^(p^(v_p (a_p)))$.
+  - When $p = infinity$ we define $psi_p (a_p)(zeta) = zeta^("sign"(a_p))$.
+  - When $p = ell$ write $a_ell = ell^(v_ell (a_ell)) u_ell$ for some unit $u_ell$. Since $u_ell in ZZ_ell$ we can set $zeta^(u_ell) = zeta^(u_ell mod ell^r)$. Define $psi_p (a_p)(zeta) = zeta^(u_ell^(-1))$.
+
+  To recap, we define the map $psi_p : QQ_p^times -> G_QQ^"ab"$ as
+  $
+    psi_p (a_p)(zeta) = cases(
+      zeta^(p^(v_p (a_p))) & "if" p eq.not ell","infinity,
+      zeta^(u_ell^(-1)) & "if" p = ell,
+      zeta^("sign"(a_p)) & "if" p = infinity.
+    )
+  $
+  Similarly to what we did with the reciprocity maps, we can define
+  $
+    psi_QQ (underline(a)) = sum_(p in Omega_p) psi_p (a_p),
+  $
+  since $v_p (a_p) = 0$ for all but finitely many $p$. We denote by $psi_(K|QQ)$ the composition
+  $
+    psi_(K|QQ) : I_K -->^(psi_QQ) G_QQ^"ab" --> "Gal"(K|QQ).
+  $
+
+  We claim that the so defined maps indeed satisfy the reciprocity law (proven in #ref(<lemma:explicit-reciprocity-law>)). Moreover, we claim that they correspond to the local reciprocity maps (proven in #ref(<lemma:explicit-reciprocity-map>)), concluding the proof when $K=QQ$.
+]
+
+#lemma[
+  Let $psi_p$ be defined as above. If $b in QQ^times$ we have
+  $
+    sum_(p in Omega_QQ) psi_p (b) = 0.
+  $
+] <lemma:explicit-reciprocity-law>
+
+#proof[
+  Let $zeta$ be as above. We have
+  $
+    (sum_(p in Omega_QQ) psi_p (b) )(zeta) = zeta^m,
+  $
+  for some $m$. Let $b = u_ell ell^(v_ell (b))$, from the definition of $psi_p$ we compute
+  $
+    m = u_ell^(-1) "sign"(b) product_(p eq.not ell, infinity) p^(v_p (b)) = b^(-1) "sign"(b) product_(p eq.not infinity) p^(v_p (b)) = b^(-1) b = 1,
+  $
+  as desired.
+]
+
+#remark[
+  1. The norm $N_(K_v|QQ_p) : K_v^times -> QQ_p^times$ is continuous (indeed, every $sigma$ is continuous itself);
+  2. The homomoprhisms $psi_p : QQ_p^times -> G_QQ^"ab"$ are continuous.
+]
+
+#theorem(title: "Weak approximation")[
+  If $S subset Omega_K$ is finite, the immersion $K^times -> product_(v in S) K_v^times$ has dense image.
+] <thm:weak-approximation>
+
+#lemma[
+  If $K subset.eq QQ(zeta)$, then $N_(K|QQ)(I_K) subset.eq ker psi_(K|QQ)$.
+] <lemma:explicit-trivial-norm>
+
+#proof[
+  Let $(a_v) in I_K$ and let $m$ be the order of $zeta$. Define $S_QQ = { p | m } union { infinity }$ and $S_K$ as the set of places of $K$ over $S_QQ$. From #ref(<thm:weak-approximation>) there is an element $c in K^times$ arbitrarily close to $(a_v)_(v in S_K) in product_(v in S_K) K_v^times$. Set $underline(b) := (c^(-1) a_v) in I_K$, we have
+  $
+    N_(K|QQ)(underline(a)) = N_(K|QQ)(underline(c)) dot N_(K|QQ)(underline(b)).
+  $
+  From #ref(<lemma:explicit-reciprocity-law>) we have $psi_(K|QQ)(N_(K|QQ)(underline(c))) = 0$, so it is enough to prove the lemma for $underline(b)$.
+
+  For every prime $p in S_QQ$ the element $N_(K|QQ)(underline(b))$ is very close to $1$ (by continuity of $N_(K|QQ)$) and therefore $psi_p (N_(K|QQ)(underline(b))_p) = 0$ (by continuity of $psi_p$).
+
+  For $p in.not S_QQ$ the same conclusion follows from the formula for $psi_p$ in the unramified case.
+
+  dimostrazione
+]
+
+#lemma[
+  For all $p$ we have $psi_p (QQ_p^times) subset D_p$ and the composite map
+  $
+    QQ_p^times -->^(psi_p) D_p -->^tilde G_(QQ_p)^"ab"
+  $
+  is the local reciprocity map $rho_(QQ_p)$.
+] <lemma:explicit-reciprocity-map>
+
+#proof[
+  - #boxed[$psi_p (QQ_p^times) subset D_p$] Let $K|QQ$ be a finite extension such that $K subset QQ(zeta)$ and $K$ is fixed by $D_p$. When $v$ is a place of $K$ over $p$ we have $K_v = QQ_p$.
+    Let $a_p in QQ_p^times$ and consider the idele $underline(a_p) = (1,dots,1,a_p,1,dots) in I_QQ$. It trivially is a norm $underline(a_p) in N_(K|QQ)(I_K)$, therefore by #ref(<lemma:explicit-trivial-norm>) its image $psi_QQ (underline(a_p)) = psi_p (a_p)$ has trivial image in $"Gal"(K|QQ)$. By passing to the inverse limit over all such extensions $K|QQ$ we get $psi_p (a_p) in D_p$.
+  - #boxed[$psi_p = rho_p$] To prove it we shall use #ref(<prop:explicit-reciprocity-map>). By construction $psi_p$ acts like $rho_p$ on unramified extensions. We need to prove that for every finite abelian extension $L_v|QQ_p$ the image $psi_(L_v|QQ_p)(N_(L_v|QQ_p)(L_v^times))$ is a trivial element of $"Gal"(L_v|QQ_p)$.
+
+    Let $L_v|QQ_p$ be a finite abelian extension. The Galois group $G_(L_v)^"ab"$ is an open subgroup of $D_p tilde.eq G_(QQ_p)^"ab"$, denote it by $H_p <= D_p$.
+    Let $M|QQ$ be a finite abelian extension fixed by $H_p$ and denote by $M_v$ its completion in $L_v$. Let $a_p in QQ_p^times$ be a norm from $L_v^times$, it also is a norm from $M_v^times$. In particular, the idele $underline(a_p) in I_QQ$ is a norm from $I_M$ and by #ref(<lemma:explicit-trivial-norm>) we conclude $psi_p (a_p)$ has trivial image in $"Gal"(M|QQ)$. By making $M$ vary we deduce $psi_p (a_p)$ has trivial image in $"Gal"(L_v|QQ_p)$, as desired.
+]
 
 === Extension to general number fields
 
@@ -217,20 +309,26 @@ The idele group of $QQ$ is known explicitly:
 
 #proposition(title: "Idele group of " + $QQ$)[
   $
-    I_QQ = hat(cal(U))_QQ times QQ^times times RR_(>= 0), wide "where" hat(cal(U))_QQ := product_p ZZ_p^times.
+    I_QQ = hat(cal(U))_QQ times QQ^times times RR_(>0), wide "where" hat(cal(U))_QQ := product_p ZZ_p^times.
   $
 ]
 
 #proof[
-  dimostrazione
+  There is a natural map $hat(cal(U))_QQ times QQ^times times RR_(>0) -> I_QQ$ given by the product of the embeddings.
+  - #boxed[surjectivity] Let $underline(a) = (a_p) in I_QQ$ and define $c := "sign"(a_infinity) product_p p^(v_p (a_p)) in QQ^times$. We have $underline(a) = c (c^(-1) a_p)$, where $(c^(-1) a_p) in hat(cal(U))_QQ times RR_(>0)$.
+  - #boxed[injectivity] Suppose $(u_p) dot c dot a_infinity = 1 in I_QQ$. For every prime $p$ we have $u_p dot c = 1$, therefore $c$ is a unit in $ZZ$. Since $a_infinity dot c = 1$ we must have $c = 1$, and thus $u_p = 1, a_infinity = 1$ as well.
 ]
 
 #corollary[
-  The reciprocity map $rho_QQ : I_QQ -> G_QQ^"ab"$ is surjective and its kernel is $QQ^times times RR_(>=0) subset I_QQ$.
+  The reciprocity map $rho_QQ : I_QQ -> G_QQ^"ab"$ is surjective and its kernel is $QQ^times times RR_(>0) subset I_QQ$.
 ]
 
 #proof[
-  dimostrazione
+  By the reciprocity law (#ref(<thm:reciprocity-law>)) we have $QQ^times subset ker rho_QQ$. Moreover, at the real place the reciprocity map is $rho_RR : RR^times \/ RR_(>0) arrow.tilde "Gal"(CC|RR)$. Therefore, the global reciprocity map factors through
+  $
+    product_p ZZ_p^times = hat(cal(U))_QQ tilde.eq I_QQ \/ QQ^times times RR_(>0) --> G_QQ^"ab" tilde.eq "Gal"(QQ(mu_infinity)|QQ) tilde.eq product_p ZZ_p^times.
+  $
+  By local class field theory every component is an isomorphism, hence the resulting map is indeed the identity.
 ]
 
 #new-theorem(kind: "fact", numbering: false)[
@@ -354,17 +452,33 @@ We shall now prove the global analogue of #ref(<thm:local-existence-theorem>).
 ]
 
 #proof[
-  dimostrazione
+  - #boxed[finite index] From #ref(<thm:global-reciprocity-isomorphism>) the quotient $C_K\/N_(L|K)(C_L) tilde.eq "Gal"(L|K)$ is finite;
+  - #boxed[open] We need to show $N_(L|K)(I_L) subset I_K$ is open. Let $S_"nr"$ be the set of places of $K$ that are unramified in $L$. Its complement $Omega_K without S_"nr"$ is finite. If $v in S_"nr"$ then for every place $w|v$ we have $cal(U)_(K_v) subset N_(L_w|K_v)(cal(U)_(L_w))$.
+    In general, the norm subgroup $N_(L_w|K_v)(L_w^times) subset K_v^times$ is an open subset because it has finite index (by #ref(<thm:local-reciprocity-isomorphism>)) (it is also true at $K_v = RR$).
+    Therefore, the norm subgroup contains
+    $
+      N_(L|K)(I_L) supset product_(v in S_"nr") cal(U)_(K_v) times product_(v in.not S_"nr") N_(L_w|K_v)(L_w^times),
+    $
+    which is open.
 ]
 
 #lemma[
   Let $H <= C_K$ be an open subgroup of finite index.
-  1. If there is a finite cyclic extension $L|K$ such that $N_(L|K)^(-1)(H) subset.eq C_L$ is a norm subgroup then $H$ is a norm subgroup.
-  2. If $H$ contains a norm subgroup then it is a norm subgroup.
-]
+  1. If there is a finite cyclic extension $L|K$ such that $N_(L|K)^(-1)(H) subset.eq C_L$ is a norm subgroup, then $H$ is a norm subgroup.
+  2. If $H$ contains a norm subgroup, then it is a norm subgroup.
+] <lemma:norm-subgroup>
 
 #proof[
-  dimostrazione
+  1. Analogous to the local case, see dimostrazione.
+  2. Let $H^L := N_(L|K)(C_L) subset H$. The quotient $H\/H^L$ is a subgroup of the Galois group
+    $
+      H\/H^L subset C_K\/N_(L|K)(C_L) tilde.eq "Gal"(L|K).
+    $
+    By Galois correspondence there is an intermediate field $L supset L' supset K$ with Galois group
+    $
+      C_K\/N_(L'|K)(C_(L')) tilde.eq "Gal"(L'|K) tilde.eq "Gal"(L|K) / (H\/H^L) tilde.eq C_K\/H,
+    $
+    which proves $H$ is a norm subgroup.
 ]
 
 #proposition[
@@ -372,7 +486,12 @@ We shall now prove the global analogue of #ref(<thm:local-existence-theorem>).
 ]
 
 #proof[
-  dimostrazione
+  Let $H subset C_K$ be an open subgroup of finite index containing $n C_K$.
+  If $L|K$ is a finite extension, then $H_L := N_(L|K)^(-1)(H) subset C_L$ is again an open subgroup of finite index containing $n C_L$. Indeed:
+  - it is open because $N_(L|K)$ is continuous;
+  - it contains $n C_L$ because $N_(L|K)$ is a homomorphism;
+  - it has finite index since $C_L\/H_L tilde.eq N_(L|K)(C_L)\/(N_(L|K)(C_L) inter H) subset C_K\/H$ is finite.
+  Let $K(mu_n)|K$ be a finite cyclotomic extension (in particular it is abelian). There is a chain of subextensions $K = L_0 subset dots subset L_r = K(mu_n)$ such that every $L_i|L_(i-1)$ is a finite cyclic extension. The subgroup $N_(L_i|K)^(-1)(H)$ is open of finite index and contains $n C_(L_i)$. By applying #ref(<lemma:norm-subgroup>) via descending induction we get that $N_(L_i|K)^(-1)(H)$ is a norm subgroup for each $i$. In particular, $N_(L_0|K)^(-1)(H) = H$ is a norm subgroup.
 ]
 
 We may therefore assume $mu_n subset K$. Indeed, by Kummer theory every fininte abelian extension of exponent $n$ is generated by a finite number of $n$-th roots.

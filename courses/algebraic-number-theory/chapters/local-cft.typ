@@ -1144,7 +1144,7 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
   1. For every finite abelian extension $L|K$ we have $ker psi_(L|K) supset.eq N_(L|K)(L^times)$;
   2. For every finite unramified extension $L|K$ and for every $b in K^times$ we have $psi_(L|K)(b) = F^(v(b))$.
   Then $psi_K = rho_K$ is the reciprocity map.
-]
+] <prop:explicit-reciprocity-map>
 
 #proof[
   Let $pi$ be a uniformiser of $K$. During the proof of #ref(<cor:local-absolute-galois-splitting>) we have seen
@@ -1183,7 +1183,7 @@ We shall see the converse is also true: every finite index subgroup of $K^times$
   $
     QQ_p^"ab" = QQ_p (mu_infinity).
   $
-]
+] <prop:local-kronecker-weber>
 
 As an application of the local Kronecker–Weber theorem, we will establish the global Kronecker–Weber theorem at the beginning of the next chapter.
 
