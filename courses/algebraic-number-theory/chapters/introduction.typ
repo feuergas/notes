@@ -1,6 +1,6 @@
 #import "../prelude.typ": *
 
-The main goal of this course is to generalize the Legendre symbol and its reciprocity laws. #text(fill: red)[change the motivation for the course, this one is quite bad.]
+The law of quadratic reciprocity is one of the fundamental results of elementary number theory, describing a remarkable relationship between the solvability of quadratic equations modulo different primes. The aim of this chapter is to reinterpret this law in terms of Hilbert symbols and introduce its generalisations to higher powers and more general number fields. This provides the first glimpse of a broader reciprocity principle, whose systematic study leads to class field theory.
 
 #definition(title: "Legendre symbol")[
   Let $p$ be a prime and $a in ZZ$ an integer coprime with $p$. The #term[Legendre symbol] is defined as
@@ -26,7 +26,7 @@ The main goal of this course is to generalize the Legendre symbol and its recipr
 
 By generalizing the symbol and its properties to any power studying the absolute Galois group turns out to be foundamental.
 
-== Hilbert's reinterpretation
+== Hilbert symbols and quadratic reciprocity
 
 Hilbert generalized the Legendre symbol, originally defined for integers and more generally for rational numbers, to the completions of $QQ$: the $p$-adic fields $QQ_p$ and the real field $QQ_infinity = RR$.
 
@@ -184,7 +184,7 @@ Hilbert's reciprocity law incorporates Gauss's quadratic reciprocity. Indeed, if
 - $(a a', b) = (a, b) (a', b)$.
 Taking $a,b$ as distinct primes recovers Gauss's law. Hilbert's and Gauss's reciprocity laws are in fact equivalent statements.
 
-== Hilbert's 9th problem
+== Higher reciprocity and Hilbert's ninth problem
 
 Next, Hilbert proceeded to generalize the result to $n$-powers in arbitrary number fields.
 

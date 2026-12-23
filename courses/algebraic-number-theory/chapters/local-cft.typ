@@ -1,6 +1,6 @@
 #import "../prelude.typ": *
 
-#text(fill: red)[brief introduction of what are local fields and which ones we are studying (non-Archimedean $"char" 0$ ones)].
+Local class field theory describes the relationship between finite abelian extensions of local fields and their multiplicative groups. In this chapter, we develop the necessary theory of local fields and their extensions, introducing ramification, unit groups and the structure of multiplicative groups. We then study Brauer groups and the Hasse invariant, which provide the cohomological framework for constructing Hilbert symbols and norm residue symbols. These constructions culminate in the local reciprocity law, establishing a correspondence between abelian extensions and suitable subgroups of the multiplicative group.
 
 #definition(title: "Brauer group")[
   Let $k$ be a field and $k_s$ be one of its separable closures. The #term[Brauer group] of $k$ is
@@ -52,7 +52,7 @@ for every $a in K^times$.
     Let $omega$ be a generator of $FF_(q^r)^times$, its norm $N(omega)$ by the above calculation has order $q-1$ and therefore generates $FF_q$. This shows $N$ is surjective and from #ref(<lemma:brauer>) we deduce $"Br"(FF_(q^r)|FF_q) = 0$.
 ] <example:trivial-finite-field-cohomology>
 
-== Structure of the multiplicative groups
+== Local fields and multiplicative groups
 
 #definition(title: "Discretely valuated fields")[
   A #term[discretely valuated field] is a field equipped with a discrete valuation $v : K -> ZZ union {infinity}$, i.e. it holds
@@ -165,7 +165,7 @@ this filtration can be useful to prove properties of the multiplicative group $K
   We deduce $K^times \/ K^(times n)$ is a finite abelian group.
 ] <example:finite-unit-quotient>
 
-== The Hasse invariant
+== Brauer groups and the Hasse invariant
 
 The goal of this section is to prove the Hasse theorem for Brauer groups of complete discretely valued fields with finite residue field, a result that applies in particular to finite extensions $K|QQ_p$. We then introduce the Hasse invariant map, which provides the foundation for a generalisation of the Hilbert symbol.
 
@@ -531,7 +531,7 @@ This fact is in general true for any complete discretely valuated field, however
   $
 ]
 
-== Generalising the Hilbert symbol
+== Hilbert symbols and norm residue symbols
 
 #definition(title: "Hilbert symbol")[
   Let $(n,"char" K) = 1$. The #term[Hilbert symbol] is defined as the map
@@ -773,7 +773,7 @@ that is exactly the definition of the classical Hilbert symbol when $K = QQ_p$.
   Therefore $n dot G_K^"ab"$ is closed and has finite index, hence it is open. This shows the subgroups $n dot G_K^"ab"$ are cofinal among the open subgroups.
 ]
 
-== Reciprocity maps
+== Local reciprocity
 
 #definition(title: "Local reciprocity map")[
   Let $(n,"char"(K))=1$. The #term[reciprocity map] associated to $n$ is the map $rho_K : K^times -> G_K^"ab"\/n$ obtained by composing

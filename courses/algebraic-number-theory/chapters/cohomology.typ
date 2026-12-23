@@ -1,6 +1,8 @@
 #import "../prelude.typ": *
 
-== Construction of the cohomology
+Galois cohomology provides a powerful framework for studying field extensions and their arithmetic properties through the action of Galois groups on suitable abelian groups. In this chapter, we introduce group cohomology, focusing on its construction and the fundamental operations of restriction, corestriction, inflation and cup products. Particular attention is given to profinite groups and continuous cohomology, which will be essential in the study of local and global class field theory.
+
+== Construction of group cohomology
 
 #definition(title: $G$ + "-modules")[
   Let $G$ be a group. A #term[$G$-module] is an abelian group $A$ equipped with a left action by $G$ denoted by $(sigma,a) |-> sigma a$. Equivalently, this is a left module over $ZZ[G]$.
@@ -282,7 +284,7 @@ For group cohomology to be well-defined, and more generally for the $"Ext"$ func
   $ for every $i >= 1$, where $attach(A, bl: N) := ker N$.
 ] <example:cyclic-cohomology>
 
-== Restriction, co-restriction, inflation
+== Restriction, corestriction and inflation
 
 #definition(title: "Co-induced modules")[
   Let $A$ be a $G$-module and let $H <= G$. We define the #term[co-induced module from $H$ to $G$] as
@@ -512,7 +514,7 @@ because $sigma^(-1) rho_j$ is still a set of representatives.
 
 The proof can be adapted to any $K$-vector space where $K$ is $n$-divisible, that is multiplication by $n$ is surjective on $K$.
 
-== Profinite groups
+== Profinite groups and continuous cohomology
 
 #definition(title: "Inverse system of groups")[
 
@@ -548,4 +550,4 @@ The proof can be adapted to any $K$-vector space where $K$ is $n$-divisible, tha
 
 
 
-== Cup product
+== Cup products

@@ -16,7 +16,7 @@
 
 #include "chapters/introduction.typ"
 
-= Cohomology of groups
+= Galois cohomology
 
 #include "chapters/cohomology.typ"
 

@@ -1,5 +1,7 @@
 #import "../prelude.typ": *
 
+Global class field theory extends the local theory to number fields, describing the abelian extensions of a number field in terms of its idele class group. We begin by establishing the global reciprocity law, first over mathbb $QQ$ and then over arbitrary number fields. We subsequently study the global reciprocity isomorphism and the existence theorem, which together provide a complete description of finite abelian extensions. Finally, we introduce ray class fields and conductors, and develop the analytic tools needed to study the distribution of prime ideals, culminating in Dirichlet's theorem on primes in arithmetic progressions and the Chebotarev density theorem.
+
 #theorem(title: "Kronecker-Weber")[
   $
     QQ^"ab" tilde.eq QQ (mu_infinity).
@@ -10,7 +12,7 @@
   dimostrazione
 ]
 
-== The reciprocity law
+== Global reciprocity law
 
 The goal of this section is to develop the global analogues of the reciprocity results established for local number fields. We start with a brief recap on global number fields.
 
@@ -172,7 +174,7 @@ $
   In particular, for $n=2$ we always have $mu_2 subset K$ and we recover the classical reciprocity law (#ref(<thm:classical-reciprocity-law>)).
 ]
 
-=== Proof over $QQ$
+=== The reciprocity law over $QQ$
 
 #lemma[
   Let $L|K$ be a finite extension. There is a commutative diagram
@@ -239,7 +241,7 @@ The idele group of $QQ$ is known explicitly:
 
 not too long nor involved dimostrazione :/
 
-== Idele class group (_subject to change_)
+== Reciprocity isomorphisms and the existence theorem
 
 #definition(title: "Idele class group")[
   The #term[idele class group] of $K$ is
@@ -289,7 +291,7 @@ not too long nor involved dimostrazione :/
   The proof relies on the following two facts:
   1. The map $tilde(rho)_(L|K) : C_K -> "Gal"(L|K)$ is surjective.
   2. We have $bar(C_K \/ N_(L|K)(C_L)) <= [L:K]$.
-  We shall prove them later, using analytic methods.
+  We shall prove them later (see #ref(<cor:global-reciprocity-surjectivity>) and #ref(<cor:global-reciprocity-bound>)), using analytic methods.
 ]
 
 An important reformulation of #ref(<thm:global-reciprocity-isomorphism>) is the following: there is an exact sequence
@@ -321,7 +323,7 @@ Due to the fact, we obtain the following theorem:
   $
 ]
 
-=== The existence theorem
+=== The global existence theorem
 
 We shall now prove the global analogue of #ref(<thm:local-existence-theorem>).
 
@@ -529,6 +531,8 @@ Recall that the absolute value $|dot|_v : K_v -> RR_(>=0)$ on every place $v in 
   Applying the lemma once more, the group $C_K\/C_K^0$ is a quotient of $C_K^1$, therefore it is compact. By definition it is also totally disconnected, hence it is a profinite group ($C_K$ is Hausdorff and $C_K^0$ is closed). Let $x in C_K\/C_K^0$ be a non-trivial element. Since the intersection of a basis of open neighbourhoods of $0$ is trivial, there must be an open subset $overline(U) subset C_K\/C_K^0$ of finite index that does not contain $x$. Its preimage $U subset C_K$ is still open of finite index. By #ref(<thm:global-existence-theorem>) there is a finite abelian extension $L|K$ such that $U=N_(L|K)(C_L)$. By #ref(<thm:global-reciprocity-isomorphism>) this means $x$ has non-trivial image in $"Gal"(L|K)$, therefore is has non-trivial image in $G_K^"ab"$.
 ]
 
+== Ray class fields and conductors
+
 #definition(title: "Modulus")[
   A #term[modulus] is an element of the free abelian monoid on $Omega_K$. It can be written as a formal product
   $
@@ -619,4 +623,260 @@ $
 
 #remark(title: "Principal ideal theorem")[
   Every ideal of $cal(O)_K$ generates a principal ideal in $cal(O)_(H_K)$.
+]
+
+== Density theorems and applications
+
+#definition(title: "Dirichlet series")[
+  A #term[Dirichlet series] is an infinite series of the form
+  $
+    sum_(n=1)^infinity a_n dot n^(-s),
+  $
+  where $a_n in CC$ and $s$ is a complex variable.
+]
+
+#example(title: "Riemann zeta function")[
+  The Dirichlet series given by taking $a_n = 1$ for every $n$ is called the #term[Riemann zeta]:
+  $
+    zeta(s) := sum_(n=1)^infinity 1 / n^(-s).
+  $
+]
+
+#new-theorem(kind: "fact", numbering: false)[
+  If the series $sum_(n=1)^infinity a_n n^(-s)$ converges at $s=s_0$, then it converges in the half plane $Re(s) > Re(s_0)$ uniformly on any compact subset.
+]
+
+#lemma[
+  Let $A_n := sum_(k=1)^n a_k$. If there exist constants $C,sigma_1 > 0$ such that $|A_n|<= C n^(sigma_1)$ for all $n$, then the series $sum_(n=1)^infinity a_n n^(-s)$ converges for $Re(s) > sigma_1$ and converges absolutely for $Re(s)>= sigma_1 + delta$, for every $delta > 0$.
+] <lemma:dirichlet-convergence>
+
+#proof[
+  dimostrazione
+]
+
+#proposition[
+  1. The Riemann zeta $zeta(s) = sum_(n=1)^infinity 1 \/ n^s$ converges for $Re(s)>1$;
+  2. The Riemann zeta has a meromorphic continuation to $Re(s) > 0$ with a single simple pole at $s=1$ with residue $1$.
+    _(more is true: it can be extended to all $CC$)_
+]
+
+#proof[
+  dimostrazione
+]
+
+#proposition(title: "Euler product expansion")[
+  The Riemann zeta can be expressed as
+  $
+    zeta(s) = product_(p "prime") (1-p^(-s))^(-1),
+  $
+  converging for $Re(s) > 1$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#definition(title: "Dedekind zeta function")[
+  Let $K|QQ$ be a finite extension. The #term[Dedekind zeta function] of $K$ is
+  $
+    zeta_K (s) := sum_((0) eq.not I subset cal(O)_K) N(I)^(-s),
+  $
+  where $N(I) := |cal(O)_K\/I|$.
+]
+
+#remark[
+  When $K=QQ$ the Dedekind zeta is exactly the Riemann zeta.
+]
+
+#proposition[
+  1. The Dedekind zeta $zeta_K (s)$ converges for $Re(s) > 1$ and converges absolutely for $Re(s) > 1 + delta$, for every $delta > 0$;
+  2. The Dedekind zeta has an analytic continuation to $Re(s) > 1 - 1 / [K:QQ]$, except for a simple pole at $s=1$;
+  3. For $Re(s) > 1$ we have the Euler product
+    $
+      zeta_K (s) = product_((0) eq.not frak(p) "prime" subset cal(O)_K) (1-N(frak(p))^(-s))^(-1).
+    $
+] <prop:dedekind-zeta-properties>
+
+#proof[
+  dimostrazione
+]
+
+#definition(title: "Dirichlet density")[
+  Let $A$ be a set of non-zero prime ideals in $cal(O)_K$. The #term[Dirichlet density of $A$] is
+  $
+    delta(A) := lim_(s->1)(sum_(P in A) N(P)^(-s)) / (sum_P N(P)^(-s)).
+  $
+]
+
+#remark[
+  The natural density of $A$ is given by
+  $
+    lim_(N -> infinity) (\#{P in A : N(P) <= N}) / (\#{P : N(P) <= N}).
+  $
+  One can prove that if it exists, then it equals the Dirichlet density $delta(A)$.
+]
+
+#remark[
+  In the proof #ref(<prop:dedekind-zeta-properties>) we have seen that in a neighbourhood of $1$ we have
+  $
+    log zeta_K (s) = sum_P N(P)^(-s) + "holomorphic part".
+  $
+  On the other hand, the logarithmic derivative of $zeta_K (s)$ is
+  $
+    dif / (dif s) log zeta_K (s)= (zeta_K '(s)) / (zeta_K (s)) = - 1 / (s-1) + "holo.",
+  $
+  by intergrating locally we get
+  $
+    log zeta_K (s) = - log(s-1) + "holo." = log(1 / (s-1)) + "holo."
+  $
+  This shows $sum_P N(P)^(-s) = -log(s-1) + "holo".$, hence we can compute the Dirichlet density as
+  $
+    delta(A) = lim_(s->1)(sum_(P in A) N(P)^(-s)) / log(1 / (s-1)).
+  $
+  Moreover, we can restrict the computation to primes $P$ that have prime norm $N(P)$. In fact, if $N(P)$ is at least a second power of a prime, then it contributes to the holomorphic part of the summation.
+]
+
+#proposition[
+  Let $L|K$ be a finite extension and let
+  $
+    A = {(0) eq.not P subset cal(O)_K : P "splits completely in" cal(O)_L}.
+  $
+  Its Dirichlet density is
+  $
+    delta(A) = 1 / [L:K].
+  $
+] <prop:completely-split-density>
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  If $L|K$ is a finite abelian extension, the reciprocity map $rho_(L|K) : I_K -> "Gal"(L|K)$ is surjective.
+] <cor:global-reciprocity-surjectivity>
+
+#proof[
+  dimostrazione
+]
+
+From now on $H subset C_K$ is an open subgroup of finite index and $P subset cal(O)_K$ is a non-zero prime ideal.
+
+#definition[
+  Let $c_0 in C_K\/H$. Denote by $v = v_P$ the place of $K$ corresponding to the prime $P$. We say that #term[$P equiv c_0 mod H$] if
+  - the image of the units $cal(U)_v$ is contained in $H$;
+  - every prime element $pi_v in K_v^times$ maps to $c_0$ in $C_K\/H$ via $K_v^times -> I_K -> C_K$.
+]
+
+#example[
+  1. Take $H$ as the image of $product_(v in Omega_f) cal(U)_(K_v) times product_(v in Omega_infinity) K_v^times$ in $C_K$. The quotient $C_K\/H tilde.eq "Cl"_K$ is the ideal class group of $K$. Having $P equiv c_0 mod H$ means that the class of $P$ in $"Cl"_K$ is $c_0$.
+  2. Let $K=QQ$ and consider a modulus $frak(m) = m dot infinity$. Take $H = C_QQ^frak(m) = C_QQ^(m dot infinity)$, its quotient is isomorphic to $C_QQ\/H tilde.eq "Gal"(QQ(mu_m)|QQ) tilde.eq (ZZ\/m ZZ)^times$. Having $(p) equiv c_0 mod H$ is the same as $p equiv c_0 mod m$.
+]
+
+#definition(title: $L$ + "-function")[
+  Let $frak(m)$ be a modulus such that $C_K^frak(m) subset.eq H$ and let $chi : C_K \/ C_K^frak(m) -> CC^times$ be a character. The #term[$L$-function] associated to $chi$ is
+  $
+    L_frak(m)(s,chi):=product_(P divides.not frak(m))(1-chi(P)N(P)^(-s))^(-1).
+  $
+  where $chi(P) = chi(c_0)$ for $P equiv c_0 mod C_K^frak(m)$.
+]
+
+#remark[
+  If $I = product_i P_i^(r_i)$ is an ideal in $cal(O)_K$ we say $(I,frak(m))=(1)$ if $P_i divides.not frak(m)$ for every $i$. Define $chi(I) := product_i chi(P_i)^(r_i)$, we have
+  $
+    L_frak(m)(s,chi) = sum_((I,frak(m))=(1)) chi(I) N(I)^(-s).
+  $
+]
+
+#lemma(title: "Orthogonality of characters")[
+  If $A$ is a finite abelian group, define its dual $A^or := "Hom"(A,CC^times)$.
+  1. $
+       sum_(a in A) chi(a) = cases(
+        |A| & "if" chi = 1",",
+        0 & "otherwise;"
+       )
+     $
+  2. $
+       sum_(chi in A^or) chi(a) = cases(
+        |A| & "if" a = 0",",
+        0 & "otherwise."
+       )
+     $
+]
+
+#proof[
+  dimostrazione
+]
+
+#proposition[
+  If $chi eq.not 1$ is a non-trivial character, the $L$-function $L_frak(m)(s,chi)$ is holomorphic for $Re(s) > 1 - 1/([K:QQ])$.
+]
+
+#proof[
+  dimostrazione
+]
+
+#theorem[
+  We have
+  $
+    delta(P equiv 0 mod H) = cases(
+      |C_K\/H|^(-1),
+      0
+    )
+  $
+] <thm:mod-density>
+
+#proof[
+  dimostrazione
+]
+
+#corollary[
+  If $L|K$ is a finite abelian extension, we have $bar(C_K \/ N_(L|K)(C_L)) <= [L:K]$.
+] <cor:global-reciprocity-bound>
+
+#proof[
+  The subgroup $H = N_(L|K)(C_L)$ is open of finite index.
+  Observe that if $P$ is completely split in $L|K$, then $P equiv 0 mod H$.
+  Indeed, for such a $P$ we have $0 = "Gal"(L_w|K_v) subset "Gal"(L|K)$. From #ref(<thm:local-reciprocity-isomorphism>) we deduce $K_v^times \/ N_(L_w|K_v)(L_w^times) = 0$. In particular every prime element $pi_v in K_v^times$ comes from $pi_v in N_(L_w|K_v)(L_w^times)$. Therefore the idele $(1,dots,1,pi_v,1,dots)$ is in $N_(L|K)(C_L) = H$, in other words it maps to $0 in C_K\/H$.
+  From #ref(<prop:completely-split-density>) we deduce
+  $
+    delta(P equiv 0 mod N_(L|K)(C_L)) >= delta(P "completely split in" L) = 1/([L:K]).
+  $
+  From #ref(<thm:mod-density>) we get
+  $
+    1 / (|C_K\/N_(L|K)(C_L)|) >= 1 / ([L:K]),
+  $
+  as desired.
+]
+
+#theorem[
+  We have $delta(P equiv 0 mod H) = |C_K\/H|^(-1)$. If $m(chi) = 0$ for every character $chi$, then $L_frak(m)(1,chi) eq.not 0$ for every $chi eq.not 1$.
+]
+
+#corollary[
+  For every class $c_0 in C_K\/H$ we have $delta(P equiv c_0 mod H) = |C_K\/H|^(-1)$.
+] <cor:twisted-density>
+
+#proof[
+  We "twist" the proof of the theorem above.
+  dimostrazione
+]
+
+#example(title: "Dirichlet's theorem")[
+  Let $K=QQ$ and $H=C_QQ^(m dot infinity)$, we know $C_QQ\/H tilde.eq (ZZ\/m ZZ)^times$. Therefore we get
+  $
+    delta(p "prime" equiv c_0 mod m) = 1 / (|(ZZ\/m ZZ)^times|) = 1 / phi(m).
+  $
+]
+
+#new-theorem(kind: "application", numbering: false, title: "Chebotarev density theorem")[
+  Let $L|K$ be an abelian extension and let $H = N_(L|K)(C_L)$. From #ref(<thm:global-reciprocity-isomorphism>) we have $|C_K\/H|=[L:K]=|"Gal"(L|K)|$.
+  Let $P$ be a prime and let $v$ be the corresponding place of $K$. If $v$ is unramified, from #ref(<prop:hilbert-symbol-frobenius>) the local reciprocity map sends a prime element $pi_v$ to the Frobenius $F_v in "Gal"(L_w|K_v) subset "Gal"(L|K)$. If we take a class $c_0 in C_K\/H$, it is sent by the reciprocity map to an element $tilde(rho)_(L|K)(c_0) = sigma in "Gal"(L|K)$. Hence the following conditions are equivalent:
+  $
+    P equiv c_0 mod H <==> F_v = sigma.
+  $
+  From #ref(<cor:twisted-density>) we get
+  $
+    delta(P subset cal(O)_K : P "is unramified in" L "and" F_v = sigma) = 1 / ([L:K]),
+  $
+  which is the _Chebotarev density theorem_.
 ]
